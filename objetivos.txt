@@ -1,0 +1,18 @@
+# Una casilla por línea: «orden; Nombre, cargo; acción final». Mismo orden que la tabla de acciones finales de Resolucion.md. La acción final se explica en una frase, en segunda persona.
+1º; Richard Hawke, capitán de la Guardia Nacional; Si tienes la radio, pides ayuda y ordenas a la guardia costera que atrape a tu objetivo (al final de la partida).
+2º; Alice Fenwick, secretaria en Hacienda; Si conservas tu identificación del MI5, apresas inmediatamente a tu objetivo por traición y te quedas con sus cartas.
+3º; Arthur Hobbs, el mayordomo; Golpeas a tu objetivo por la espalda y lo encierras en la bodega; te quedas con sus cartas.
+4º; Toby Marsh, hijo del guardabosques; Si tu objetivo está preso, lo liberas a escondidas.
+5º; Alfie Higgs, hombre para todo; Proteges a tu objetivo: si iba a sufrir algún mal (salvo un robo), lo sufres tú en su lugar.
+6º; Ingrid Vossberg, monja y enfermera; Apuñalas a tu objetivo con tu daga curva, se lo ofreces como sacrificio al Que Duerme y te quedas con sus cartas (el objetivo puedes ser tú misma o «nadie» si no quieres matar a nadie).
+7º; Hester Wilde, tutora de niños evacuados; Conviertes para siempre a tu objetivo en cuervo y lo encierras en una jaula; te quedas con sus cartas. Se considera «apresado» pero no puede ser liberado.
+8º; Agnes Dagget, la cocinera; Apuñalas a tu objetivo con un cuchillo de cocina y se lo ofreces en sacrificio al Que Duerme; te quedas con sus cartas (el objetivo puedes ser tú misma o «nadie» si no quieres matar a nadie).
+9º; Silas Marsh, el guardabosques; Apuñalas a tu objetivo con tu cuchillo de caza y se lo ofreces como sacrificio al Que Duerme; te quedas con sus cartas (el objetivo puedes ser tú mismo o «nadie» si no quieres matar a nadie).
+10º; Molly Pike, la doncella; Apuñalas a tu objetivo con tu cuchillo de sacrificios y bebes su sangre para robarle su don de bruja; te quedas con sus cartas (el objetivo puedes ser «nadie» si no quieres matar a nadie, pero no puedes ser tú misma).
+11º; Aloysius Grimthorpe, el profesor; Secuestras a tu objetivo, que no podrá actuar, y huyes con él al submarino; te quedas con sus cartas.
+12º; Mabel Thistlewood, niñera; Si conservas tu paraguas, te vas volando con tu objetivo (o sola).
+13º; Freddie Hollis, el mayor de los evacuados; Eliges a quién seguirás, como a un padre adoptivo o un hermano mayor.
+14º; Kitty Hollis, la mediana de los evacuados; Eliges a quién seguirás, como a un padre adoptivo o un hermano mayor.
+15º; Sam Hollis, el pequeño de los evacuados; Eliges a quién seguirás, como a un padre adoptivo o un hermano mayor.
+16º; Edmund Fenwick, empleado de banca; Robas la carta que quieras a tu objetivo y huyes a Alemania en bote.
+17º; Madame Isolde, adivina; Sigues a alguien: si vive en Thornwyck, te quedas; si no, te vas con esa persona.

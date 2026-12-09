@@ -1,0 +1,1992 @@
+# ==========================================================================
+#  Fichero de cartas. Edita los textos y las rutas de las imágenes.
+#  Las rutas son relativas a este fichero (también valen URLs http/https).
+#  En los textos puedes usar *cursiva* y **negrita**.
+# ==========================================================================
+
+titulo: Mis cartas de pistas
+
+config:
+  papel: A4 # A4, A3 o CARTA
+  tamano_carta_mm: [70, 120] # ancho y alto de cada carta
+  columnas: 2 # 2 x 2 = 4 cartas por página
+  filas: 2 # (déjalos vacíos para meter las que quepan)
+  separacion_mm: 5 # hueco entre cartas
+  escala_texto: 1 # tamaño de la descripción (1 = normal, 1.4 = más grande)
+  escala_titulo_anverso: 0.80 # tamaño del título del anverso (1 = normal, 0.85 = más pequeño)
+  bajada_titulo_anverso_mm: 1.0 # baja el título del anverso respecto al logo (en mm)
+  volteo: largo # "largo" (lo normal) o "corto", según tu impresora
+  ajuste_reverso_mm: [0, 0] # si los reversos salen desplazados, corrígelo aquí
+  marcas_corte: true
+  logo: imagenes/logo2.jpg # quítalo o déjalo vacío si no quieres logo
+  marca_agua: true # imagen del lugar, muy suave, de fondo en el reverso
+  intensidad_marca_agua: 0.08 # 0 = invisible, 1 = imagen original (antes 0.15)
+  alto_imagen_anverso: 0.34 # altura fija de la imagen del anverso (0.45 = 45 % del alto de la carta)
+  fuentes:
+    titulo: SpecialElite-Regular.ttf # p. ej. fuentes/SpecialElite-Regular.ttf
+    texto: # p. ej. fuentes/Arial.ttf
+  colores:
+    borde: "#000000" # borde del anverso
+    borde_reverso: "#ffffff" # borde del reverso
+    fondo: "#ffffff"
+    texto: "#222222"
+    cabecera: "#3b5a8a"
+
+# Lugares: se definen una vez y las cartas los usan con "lugar:".
+# El lugar pone el título, el subtítulo (opcional) y la imagen del ANVERSO,
+# y la cabecera del REVERSO.
+# Una carta puede añadir o cambiar solo el subtítulo del anverso y conservar
+# el título y la imagen del lugar:
+#   - lugar: biblioteca
+#     anverso:
+#       subtitulo: Mi subtítulo
+lugares:
+  baños:
+    titulo: Baños
+    imagen: imagenes/baños.jpg
+  biblioteca:
+    titulo: Biblioteca
+    imagen: imagenes/biblioteca.jpg
+  biblioteca_cadaver:
+    titulo: Cadáver en la biblioteca
+    imagen: imagenes/cadaver.jpg
+  bodega:
+    titulo: Bodega
+    imagen: imagenes/bodega.jpg
+  cabaña:
+    titulo: "Cabaña del guardabosques\n(Silas y Toby Marsh)"
+    cabecera: Cabaña del guardabosques  # texto del reverso
+    imagen: imagenes/cabaña.jpg
+  cocina:
+    titulo: Cocina
+    imagen: imagenes/cocina.jpg
+  comedor:
+    titulo: Comedor
+    imagen: imagenes/comedor.jpg
+  cuadro_de_mujer_inquietante:
+    titulo: Cuadro de mujer inquietante
+    imagen: imagenes/cuadro_de_mujer_inquietante.jpg
+  desvan:
+    titulo: "Desván\n(Alfie)"
+    cabecera: Desván
+    imagen: imagenes/desvan.jpg
+  cuarto_de_los_niños:
+    titulo: "Habitación de los niños\n(Freddie, Kitty y Sam Hollis)"
+    cabecera: Habitación de los niños  # texto del reverso
+    imagen: imagenes/cuarto_de_los_niños.jpg
+  habitacion_de_lady_henrietta:
+    titulo: "Habitación de Lady Henrietta\n\n**Requiere:**\nLlave dorada"
+    cabecera: Habitación de Lady Henrietta  # texto del reverso, sin ·RESTRINGIDO·
+    imagen: imagenes/habitacion_de_lady_henrietta.jpg
+  enclave_oculto_del_pantano:
+    titulo: "Enclave oculto del pantano\n\n**Requiere:**\nMapa del pantano"
+    cabecera: Enclave oculto del pantano
+    imagen: imagenes/enclave_oculto_del_pantano.jpg
+  escondite_secreto_magico:
+    titulo: "Escondite secreto mágico\n\n·RESTRINGIDO·"
+    cabecera: Escondite secreto mágico
+    imagen: imagenes/escondite_secreto_magico.jpg
+  gruta_de_las_mareas:
+    titulo: "Gruta\nde las Mareas\n\n**Requiere:**\nLlave de hierro oxidada"
+    cabecera: Gruta de las Mareas # texto del reverso, sin ·RESTRINGIDO·
+    imagen: imagenes/gruta_de_las_mareas.jpg
+  habitacion_de_hester:
+    titulo: "Habitación\nde\nHester Wilde"
+    cabecera: Habitación de Hester
+    imagen: imagenes/habitacion_de_hester.jpg
+  habitacion_de_alice:
+    titulo: "Habitación\nde\nAlice Fenwick"
+    cabecera: Habitación de Alice
+    imagen: imagenes/habitacion_de_alice.jpg
+  habitacion_de_edmund:
+    titulo: "Habitación\nde\nEdmund Fenwick"
+    cabecera: Habitación de Edmund
+    imagen: imagenes/habitacion_de_edmund.jpg
+  habitacion_del_capitan:
+    titulo: "Habitación\ndel\ncapitán Hawke"
+    cabecera: Habitación del capitán
+    imagen: imagenes/habitacion_del_capitan.jpg
+  habitacion_de_ingrid:
+    titulo: "Habitación\nde\nIngrid Vossberg\n\n**Requiere:**\nLlave de bronce rúnica"
+    cabecera: Habitación de Ingrid
+    imagen: imagenes/habitacion_de_ingrid.jpg
+  habitacion_del_profesor:
+    titulo: "Habitación\ndel\nprofesor\nAloysius Grimthorpe"
+    cabecera: Habitación del profesor
+    imagen: imagenes/habitacion_del_profesor.jpg
+  habitacion_del_servicio:
+    titulo: "Habitación\ndel\nservicio\n(Molly Pike y Agnes Dagget)"
+    cabecera: Habitación del servicio
+    imagen: imagenes/habitacion_del_servicio.jpg
+  paraguero_del_recibidor:
+    titulo: "Paragüero\ndel\nrecibidor"
+    cabecera: Paragüero del recibidor
+    imagen: imagenes/paraguero_del_recibidor.jpg
+  perimetro_del_castillo:
+    titulo: "Alrededores\ndel\ncastillo"
+    cabecera: Alrededores del castillo
+    imagen: imagenes/perimetro_del_castillo.jpg
+  playa:
+    titulo: Playa
+    imagen: imagenes/playa.jpg
+  portobello_road:
+    titulo: "Portobello Road\n\n**Requiere:**\nBola de latón"
+    cabecera: Portobello Road  # texto del reverso, sin ·RESTRINGIDO·
+    imagen: imagenes/portobello_road.jpg
+  sala_de_armaduras:
+    titulo: Sala de armaduras
+    imagen: imagenes/sala_de_armaduras.jpg
+  cripta:
+    titulo: Cripta
+    imagen: imagenes/cripta.jpg
+  sala_de_estar:
+    titulo: Sala de estar
+    imagen: imagenes/sala_de_estar.jpg
+  torre_norte:
+    titulo: "Torre norte\n\n**Requiere:**\nLlave de plata"
+    cabecera: Torre norte  # texto del reverso, sin ·RESTRINGIDO·
+    imagen: imagenes/torre_norte.jpg
+  torre_sur:
+    titulo: Torre sur
+    imagen: imagenes/torre_sur.jpg
+  viejo_blackmoor:
+    titulo: "Viejo\nBlackmoor"
+    cabecera: Viejo Blackmoor
+    imagen: imagenes/viejo_blackmoor.jpg
+  visiones:
+    titulo: "Visiones\n\n**Requiere:**\nSangre de bruja"
+    cabecera: Visiones
+    imagen: imagenes/visiones.jpg
+
+cartas:
+  # ---------------- Restricciones (tapas de mazo) ----------------
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "No se puede investigar hasta que baje la marea,\nal comienzo de\nla 2ª fase de\ninvestigación"
+      imagen: imagenes/acantilado.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Marea alta
+      texto: |
+        Solo cuando baje la marea se podrá investigar este mazo. 
+        Esto ocurrirá automáticamente al comienzo de la segunda fase de investigación. Solo entonces se debe retirar de la partida esta carta.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "No se puede investigar hasta que baje la marea,\nal comienzo de\nla 2ª fase de\ninvestigación"
+      imagen: imagenes/acantilado.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Marea alta
+      texto: |
+        Solo cuando baje la marea se podrá investigar este mazo. 
+        Esto ocurrirá automáticamente al comienzo de la segunda fase de investigación. Solo entonces se debe retirar de la partida esta carta.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "Cerradura de plata\n\n**Requiere:**\nLlave de plata"
+      imagen: imagenes/cerradura_de_plata.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Cerradura de plata
+      texto: Solo con la **Llave de plata**, la **Llave maestra**, las **Ganzúas**, el **Paraguas volador** o un objeto encantado volador se podrá investigar este mazo.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "Candado de hierro\n\n**Requiere:**\nLlave de hierro oxidada"
+      imagen: imagenes/candado_de_hierro.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Candado de hierro
+      texto: Un pesado candado de hierro oxidado cierra la reja de la **Gruta**. Solo con la **Llave de hierro oxidada**, la **Llave maestra** o las **Ganzúas** se podrá investigar este mazo. También se puede entrar sin llave, por el **Túnel secreto**, si se conoce.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "Lejos de Thornwyck\n\n**Requiere:**\nBola de latón"
+      imagen: imagenes/cama.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Lejos de Thornwyck
+      texto: "Portobello Road está en Londres. Muy, muy lejos. Solo se podrá investigar este mazo viajando con la **Bola de latón**. \nLa cama que hay en el cuarto de los niños es mágica y al enroscar la **Bola de latón** en la cama y decir adónde se quiere viajar… simplemente llegas allí."
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "Cerradura de latón\n\n**Requiere:**\nLlave dorada"
+      imagen: imagenes/cerradura_de_laton.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Cerradura de latón
+      texto: La puerta de la **habitación de Lady Henrietta** está cerrada con llave. Solo con la **Llave dorada**, la **Llave maestra**, las **Ganzúas**, el **Paraguas volador** o un objeto encantado volador (entrando por la ventana) se podrá investigar este mazo.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "Cerradura de bronce con runa\n\n**Requiere:**\nLlave de bronce rúnica"
+      imagen: imagenes/cerradura_de_bronce.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Cerradura de bronce con runa
+      texto: La puerta de la **habitación de Ingrid Vossberg** está cerrada con llave. Solo con la **Llave de bronce rúnica**, la **Llave maestra**, las **Ganzúas**, el **Paraguas volador** o un objeto encantado volador (entrando por la ventana) se podrá investigar este mazo.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "Sendas traicioneras\n\n**Requiere:**\nMapa del pantano"
+      imagen: imagenes/pantano_laberintico.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Sendas traicioneras
+      texto: Solo con un **Mapa del pantano**, con el **Paraguas volador**, con un objeto encantado con el Encantamiento de vuelo o con la **Bola de latón** se podrá investigar este mazo.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "Para investigar este mazo debes poseer la habilidad **Sangre de bruja**"
+      imagen: imagenes/arbol_genealogico.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Sangre de bruja
+      texto: Solo quienes tienen sangre de bruja podrán investigar este mazo (consulta tu ficha). Una vez por fase, elige la carta que quieras por su anverso, sin leer los reversos.
+      pie: "**Esta carta no se roba**"
+
+  - sin_logo: true  # no se roba investigando: sin logo
+    icono_anverso: imagenes/logo_candado.jpg  # restricción: candado en lugar del logo
+    anverso:
+      titulo: "No se puede investigar hasta la 2ª fase de\ninvestigación"
+      imagen: imagenes/perimetro_del_castillo.jpg
+      pie: "**Esta carta no se roba**"
+    reverso:
+      cabecera: RESTRICCIÓN
+      titulo: Todavía no
+      texto: Solo en la segunda fase de investigación se podrá investigar este mazo.
+      pie: "**Esta carta no se roba**"
+
+  # ---------------- Cartas de habilidad (habilidades de un solo uso) ----------------
+  - sin_logo: true  # PQ: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nMabel Thistlewood"
+      imagen: imagenes/pjs/cartas/mabel.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Una pregunta que no admite mentiras"
+      subtitulo: Habilidad de un solo uso de Mabel Thistlewood
+      texto: |
+        Una sola vez en toda la partida, a solas con un jugador, le haces una única pregunta de sí o no, y debe responder con la verdad. No vale hacer ninguna pregunta relativa al asesino ni al asesinato.
+        Después de usarla, esta carta sale de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # CC: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nMabel Thistlewood"
+      imagen: imagenes/pjs/cartas/mabel.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Cada cosa\nen su lugar"
+      subtitulo: Habilidad de un solo uso de Mabel Thistlewood
+      texto: |
+        Una sola vez en toda la partida, obligas a un jugador a devolver un objeto concreto a su lugar. Nombras el objeto; si ese jugador tiene la carta, debe devolverla al montón de su lugar (o a su lugar asociado, si es una carta inicial o un objeto encantado).
+        Después de usarla, esta carta sale de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # LA2: carta de habilidad permanente, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nMabel Thistlewood"
+      imagen: imagenes/pjs/cartas/mabel.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Leer el aura"
+      subtitulo: Habilidad permanente de Mabel Thistlewood
+      texto: |
+        Reconoces el aura mágica de las personas. Siempre que estés **en privado** con alguien, puedes enseñarle esta carta y preguntarle si tiene *sangre de bruja*: debe responder **Sí** o **No** con sinceridad absoluta, según su ficha: tiene sangre de bruja quien tiene esa habilidad. Notará que lo miras de una forma extraña, que incomoda.
+        Esta carta no sale nunca de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # RG: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nRichard Hawke"
+      imagen: imagenes/pjs/cartas/richard.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "¡Registro!"
+      subtitulo: Habilidad de un solo uso de Richard Hawke
+      texto: |
+        Una sola vez en toda la partida, exiges a un jugador que te enseñe todas sus cartas. Las miras y se las devuelves; no te quedas ninguna. Solo se libra la carta que **Mabel Thistlewood** guarde en su Bolsa sin fondo.
+        Después de usarla, esta carta sale de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # MO: carta de habilidad permanente, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nRichard Hawke"
+      imagen: imagenes/pjs/cartas/richard.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Siempre con\nmil ojos"
+      subtitulo: Habilidad permanente de Richard Hawke
+      texto: |
+        Nadie te mete la mano en el bolsillo. Si un ladronzuelo intenta robarte, enséñale esta carta: el robo no surte efecto y su carta *Ladronzuelo* (o *Ladronzuela*) sale de la partida.
+        Esta carta no sale nunca de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # LA1: carta de habilidad permanente, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nAlice Fenwick"
+      imagen: imagenes/pjs/cartas/alice.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Leer el aura"
+      subtitulo: Habilidad permanente de Alice Fenwick
+      texto: |
+        Reconoces el aura mágica de las personas. Siempre que estés **en privado** con alguien, puedes enseñarle esta carta y preguntarle si tiene *sangre de bruja*: debe responder **Sí** o **No** con sinceridad absoluta, según su ficha: tiene sangre de bruja quien tiene esa habilidad. Notará que lo miras de una forma extraña, que incomoda.
+        Esta carta no sale nunca de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # RS: carta de habilidad permanente, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nAlice Fenwick"
+      imagen: imagenes/pjs/cartas/alice.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "El Resplandor"
+      subtitulo: Habilidad permanente de Alice Fenwick
+      texto: |
+        Hablas con la mente. Siempre que quieras, juntas las manos delante de la boca, como un altavoz, y le susurras un mensaje a otro jugador: solo él oye tu voz en su cabeza y sabe que eres tú quien le habla. Los demás deben hacer como si no hubieran oído nada.
+        Esta carta no sale nunca de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # LZ1: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nFreddie Hollis"
+      imagen: imagenes/pjs/cartas/freddie.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Ladronzuelo"
+      subtitulo: Habilidad de un solo uso de Freddie Hollis
+      texto: |
+        Una sola vez en toda la partida, enséñale esta carta a un jugador y a continuación róbale una carta: te ofrece sus cartas boca abajo y eliges una sin mirar. No vale robar cartas que digan «Esta carta no se puede robar ni intercambiar». Retira esta carta de la partida, aunque el robo no surta efecto.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # TQ: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nKitty Hollis"
+      imagen: imagenes/pjs/cartas/kitty.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Telequinesis"
+      subtitulo: Habilidad de un solo uso de Kitty Hollis
+      texto: |
+        Una sola vez en toda la partida, si alguien te ataca con un objeto pequeño, del tamaño de un cuchillo o de un revólver, enséñale esta carta: el arma le sale disparada de la mano y su ataque (o su acción) falla.
+        Después de usarla, esta carta sale de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar y solo surte efecto en el desenlace**"
+
+  - sin_logo: true  # LA3: carta de habilidad permanente, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nKitty Hollis"
+      imagen: imagenes/pjs/cartas/kitty.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Leer el aura"
+      subtitulo: Habilidad permanente de Kitty Hollis
+      texto: |
+        Reconoces el aura mágica de las personas. Siempre que estés **en privado** con alguien, puedes enseñarle esta carta y preguntarle si tiene *sangre de bruja*: debe responder **Sí** o **No** con sinceridad absoluta, según su ficha: tiene sangre de bruja quien tiene esa habilidad. Notará que lo miras de una forma extraña, que incomoda.
+        Esta carta no sale nunca de la partida.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # LZ2: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nSam Hollis"
+      imagen: imagenes/pjs/cartas/sam.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Ladronzuelo"
+      subtitulo: Habilidad de un solo uso de Sam Hollis
+      texto: |
+        Una sola vez en toda la partida, enséñale esta carta a un jugador y a continuación róbale una carta: te ofrece sus cartas boca abajo y eliges una sin mirar. No vale robar cartas que digan «Esta carta no se puede robar ni intercambiar». Retira esta carta de la partida, aunque el robo no surta efecto.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # LZ3: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nToby Marsh"
+      imagen: imagenes/pjs/cartas/toby.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Ladronzuelo"
+      subtitulo: Habilidad de un solo uso de Toby Marsh
+      texto: |
+        Una sola vez en toda la partida, enséñale esta carta a un jugador y a continuación róbale una carta: te ofrece sus cartas boca abajo y eliges una sin mirar. No vale robar cartas que digan «Esta carta no se puede robar ni intercambiar». Retira esta carta de la partida, aunque el robo no surta efecto.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # LZ4: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nMolly Pike"
+      imagen: imagenes/pjs/cartas/molly.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Ladronzuela"
+      subtitulo: Habilidad de un solo uso de Molly Pike
+      texto: |
+        Una sola vez en toda la partida, enséñale esta carta a un jugador y a continuación róbale una carta: te ofrece sus cartas boca abajo y eliges una sin mirar. No vale robar cartas que digan «Esta carta no se puede robar ni intercambiar». Retira esta carta de la partida, aunque el robo no surta efecto.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  - sin_logo: true  # LZ5: carta de habilidad, no se roba
+    anverso:
+      titulo: "Habilidad\nde\nAlfie Higgs"
+      imagen: imagenes/pjs/cartas/alfie.jpg
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+    reverso:
+      cabecera: HABILIDAD
+      titulo: "Ladronzuelo"
+      subtitulo: Habilidad de un solo uso de Alfie
+      texto: |
+        Una sola vez en toda la partida, enséñale esta carta a un jugador y a continuación róbale una carta: te ofrece sus cartas boca abajo y eliges una sin mirar. No vale robar cartas que digan «Esta carta no se puede robar ni intercambiar». Retira esta carta de la partida, aunque el robo no surta efecto.
+      pie: "**Esta carta no se puede robar ni intercambiar**"
+
+  # ---------------- biblioteca ----------------
+  - lugar: biblioteca_cadaver  # B1 (mazo propio de una sola carta)
+    reverso:
+      titulo: "El cuerpo de Lady Henrietta"
+      texto: |
+        Por sus labios cae un hilo de agua salada y arena fina, pero su ropa está prácticamente seca y a su alrededor no hay más agua que el charquito que le ha caído de la boca. Tiene los pulmones encharcados de agua de mar: murió ahogada. Está boca arriba. Al darle la vuelta, se ve una cuchillada en la espalda, a la altura del corazón, pero la herida apenas ha sangrado. Del cuello le cuelga un cordón roto, del que colgaba la llave de su habitación.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: biblioteca  # B2
+    reverso:
+      titulo: "Vitrina del Códice forzada"
+      texto: |
+        La vitrina tiene el cierre forzado. Dentro, el Códice de Blackmoor, un viejo libro de magia, está abierto. Le han arrancado varias páginas. Según el índice, contenían “el Canto de las Mareas”.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: biblioteca  # B3
+    reverso:
+      titulo: "Mapa del pantano"
+      texto: |
+        Enrollado en un estante alto: un mapa antiguo de los pantanos de Blackmoor, con las sendas seguras marcadas en tinta roja y un ídolo dibujado en el centro. Quien guarde esta carta puede investigar el **Enclave oculto del pantano**.
+
+  - lugar: biblioteca  # B4
+    reverso:
+      titulo: "Papel secante del escritorio"
+      texto: |
+        Visto en un espejo, se lee una nota a medio escribir:
+        “Mabel, una de mis invitadas no es quien dice ser…”. 
+        El resto es un borrón.
+
+  - lugar: biblioteca  # B5
+    reverso:
+      titulo: "*Mitos y leyendas del Kent pantanoso*"
+      texto: |
+        Ejemplar firmado por **A. Grimthorpe**. En la solapa, la foto del autor. No parece el mismo hombre que se hace llamar **profesor Grimthorpe** en el castillo.
+
+  - lugar: biblioteca  # B6
+    reverso:
+      titulo: "Maldición del ahogado"
+      subtitulo: "Conjuro"
+      texto: |
+        Un viejo grimorio, abierto por una página concreta:
+        *“Ata cabellos de la víctima con hilo rojo y sumérgelos en un frasco de cristal lleno de agua de mar y el corazón de una lechuza muerta en noche de luna llena. Pronuncia las palabras y la víctima se ahogará, aunque no haya agua a su alrededor”.*
+
+  - lugar: biblioteca  # B7
+    reverso:
+      titulo: "Aquae surgunt"
+      subtitulo: "Conjuro"
+      texto: |
+        En un viejo grimorio gastado:
+        *“Arroja al mar una esfera de metal y un anhelo escrito. Pronuncia las palabras y subirá la marea con rabia, ahogando a quien se halle al alcance”.*
+        Al margen, anotado a mano: 
+        *“**M. T.**, 1703”*
+      pie: Este conjuro solo surte efecto en el desenlace.
+
+  - lugar: biblioteca  # B8
+    reverso:
+      titulo: "Testamento nuevo de Lady Henrietta"
+      texto: |
+        En el suelo, junto al escritorio, un documento algo arrugado, como si alguien lo hubiera estrujado con rabia:
+        «1 de septiembre de 1940. 
+        Dejo en herencia el castillo de Thornwyck
+        y las tierras que lo rodean
+        a mi único hijo, 
+        de mi propia sangre
+        y ahora reconocido, 
+        Arthur Hobbs Thornwyck».
+
+  - lugar: biblioteca  # B9
+    reverso:
+      titulo: "Notas en un tratado de magia negra"
+      texto: |
+        Notas a lápiz en los márgenes del capítulo sobre hechizos dañinos:
+        *“Todos piden algo de la víctima: cabellos, uñas, sangre o, a falta de ello, la pertenencia que más aprecie. Con eso se la puede quemar viva o ahogar desde lejos, sin tocarla y sin dejar rastro”.*
+        Más abajo, subrayado: *“Fuego, en la chimenea. Agua, en un frasco de cristal…”.*
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: biblioteca  # B10
+    reverso:
+      titulo: "Pasaje en un tratado de magia negra"
+      texto: |
+        Un pasaje subrayado en tinta roja:
+        *“Para robarle el don a una bruja, sacrifícala sobre un altar y bebe su sangre”*.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- habitacion_de_lady_henrietta ----------------
+  - lugar: habitacion_de_lady_henrietta  # D1
+    reverso:
+      titulo: "Hoja suelta arrancada de un cuaderno"
+      texto: |
+        *“Mabel, ¡el fin de todo lo que conocemos está cerca!*
+        *Otra bruja ha respondido a mi petición de ayuda.*
+        *Confío en que se unirá a nuestro Aquelarre.*
+        *Si lees estas líneas, te ruego que protejas el Códice y la Estrella.*
+        *Si cayeran en manos malévolas, ¡estaríamos perdidos!”.*
+        La letra es sin duda de **Lady Henrietta**.
+
+  - lugar: habitacion_de_lady_henrietta  # D2
+    reverso:
+      titulo: "Cepillo de plata"
+      subtitulo: Objeto de plata
+      texto: |
+        Está completamente limpio, sin un solo pelo, como si alguien lo hubiera vaciado a propósito.
+
+  - lugar: habitacion_de_lady_henrietta  # D3
+    reverso:
+      titulo: "Sobre cerrado: «Para Mabel»"
+      texto: |
+        En el cajón del tocador, un sobre cerrado con la letra de **Lady Henrietta**. Dentro: 
+        «Mi querida Mabel: sé que el viento del este te traerá esta noche, a las diez. 
+        He escondido la Estrella hasta que llegues, donde solo pueda encontrarla quien sepa mirar del revés. H.»
+
+  - lugar: habitacion_de_lady_henrietta  # D4
+    reverso:
+      titulo: "Recorte de revista"
+      texto: |
+        Una página recortada de la *Oxford Magazine*, de 1938: “El profesor **A. Grimthorpe**, en su despacho”. El hombre de la foto, con bastón, no se parece demasiado al profesor que hay en el castillo.
+
+  - lugar: habitacion_de_lady_henrietta  # D5
+    reverso:
+      titulo: "Canto de las Mareas"
+      subtitulo: Conjuro · Objeto de gran valor
+      texto: |
+        Bajo la cama, una pequeña caja de madera de caoba. Dentro, unas hojas arrancadas de un libro de magia: **el Canto de las Mareas, que invoca a Cthulhu, el Que Duerme**. Quien guarde esta carta tiene el Canto y puede quemarlo, esconderlo o lanzar el conjuro en el desenlace. **Requiere tener sangre de bruja y que alguien realice un sacrificio humano.**
+      pie: Este conjuro solo surte efecto en el desenlace.
+
+  - lugar: habitacion_de_lady_henrietta  # D6
+    reverso:
+      titulo: "Espejo de mano de Lady Henrietta"
+      subtitulo: Objeto encantado y de gran valor · Objeto de plata
+      texto: |
+        Sobre el tocador, un espejo de mano de plata de ley con el escudo de los Thornwyck finamente grabado. 
+        Al mirarte en él, por un instante la habitación a tu espalda parece otra. 
+        Es diferente…
+      pie: "Roba directamente la “Carta especial F” del Escondite secreto mágico sin gastar ningún token"
+      pie_espejo: true
+
+  # ---------------- torre_norte ----------------
+  - lugar: torre_norte  # T1
+    reverso:
+      titulo: "Paquete de tabaco vacío"
+      texto: |
+        En el suelo, ceniza de pipa y un paquete vacío de tabaco de pipa, de una marca que no conoces. Si sabes alemán, reconoces el tabaco Brinkmann, una marca alemana que no se vende en Inglaterra.
+
+  - lugar: torre_norte  # T2
+    reverso:
+      titulo: "Radio portátil escondida"
+      texto: |
+        Bajo una lona, un transmisor de onda corta con los mandos rotulados en alemán. Un cable de cobre, tendido por la torre, estaba conectado a la radio para amplificar su alcance.
+
+  - lugar: torre_norte  # T3
+    reverso:
+      titulo: "Mensaje en clave"
+      texto: |
+        Columnas de números y una frase: “Der Plan läuft weiter. Um Mitternacht kommt die Ebbe, und wir rufen das Ungeheuer herbei. Es wird unsere unaufhaltsame Waffe sein, um den Krieg zu gewinnen. Meldet es dem Führer. Heil Hitler!”. Si sabes alemán, entiendes: “El plan sigue en marcha. A medianoche bajará la marea e invocaremos al monstruo. Será nuestra arma imparable para ganar la guerra. Informad al Führer. ¡Heil Hitler!”.
+
+  - lugar: torre_norte  # T4
+    reverso:
+      titulo: "Lingote de oro"
+      subtitulo: Objeto de gran valor · Objeto de oro
+      texto: |
+        Envuelto en un trapo, al fondo de un baúl: un lingote de oro, pequeño y muy pesado. Lleva troquelados el águila del Reich sobre la esvástica y la inscripción “Deutsche Reichsbank · Feingold 999,9”. Vale una fortuna.
+
+  # ---------------- cocina ----------------
+  - lugar: cocina  # K1
+    reverso:
+      titulo: "Tarro sin etiqueta"
+      texto: |
+        Escondido entre las especias: cápsulas de adormidera molidas, que despiden un fuerte olor amargo. Está casi vacío. Una cucharada basta para dormir a un adulto toda la noche.
+
+  - lugar: cocina  # K2
+    reverso:
+      titulo: "Calendario de mareas"
+      texto: |
+        Clavado junto al fogón. La noche del 21 está rodeada en tinta azul, con la nota “la mayor bajamar desde 1703, aunque la luna no lo explica”. Debajo, escrita a mano: “Ph’nglui mglw’nafh Cthulhu R’lyeh wgah’nagl fhtagn”.
+
+  - lugar: cocina  # K3
+    reverso:
+      titulo: "Telegrama del Ministerio de la Guerra"
+      subtitulo: Objeto personal de Agnes Dagget
+      texto: |
+        Comunica a la **señora Dagget** la muerte de su hijo Thomas en Dunkerque “por fuego enemigo alemán”. Está arrugado y vuelto a alisar muchas veces.
+
+  - lugar: cocina  # K4
+    reverso:
+      titulo: "Falta un cuchillo de cocina"
+      texto: |
+        En el taco de cuchillos junto al fogón falta el grande, el de trinchar. Después de la cena estaba en su sitio.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: cocina  # K5
+    reverso:
+      titulo: "Olla vacía"
+      texto: |
+        En el fregadero, la olla del chocolate, vacía y sin fregar. En el fondo queda un poso oscuro que sabe muy amargo. Alguien la vació por la ventana: hay salpicaduras en el alféizar.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: cocina  # K6
+    reverso:
+      titulo: "Caja negra de especias"
+      texto: |
+        Bien escondida, una caja negra con la tapa grabada: una bestia alada con la cabeza llena de tentáculos. Dentro, especias desconocidas. Desprenden un olor muy fuerte y peculiar, dulzón y salado a la vez.
+
+  - lugar: cocina  # K7
+    reverso:
+      titulo: "Llave de bronce rúnica"
+      subtitulo: Objeto personal de Ingrid Vossberg · Objeto de bronce
+      texto: |
+        Enterrada en un tarro de pimienta, entre las especias de la **señora Dagget**: una llave pequeña de bronce oscuro, atada a un cordón con una cuenta de madera que lleva grabada una runa nórdica. Abre la **habitación de Ingrid Vossberg**.
+
+  # ---------------- bodega ----------------
+  - lugar: bodega  # V1
+    reverso:
+      titulo: "Botella vacía"
+      texto: |
+        Una silla, una vela consumida, un vaso y una botella de oporto vacía. Puede que alguien pasara aquí más de una hora, solo.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: bodega  # V2
+    reverso:
+      titulo: "Libro de cuentas"
+      subtitulo: Objeto personal de Arthur Hobbs
+      texto: |        
+        Anotado a lápiz: 
+        
+        *“Taberna del Ancla, 12 chelines”*, repetido muchas veces.
+
+        Alguien está robando botellas. Faltan unas 40. 
+
+  - lugar: bodega  # V3
+    reverso:
+      titulo: "Partida de bautismo"
+      texto: |
+        Iglesia de Blackmoor. 
+        Año 1888: 
+        
+        *“Arthur, hijo de **Henrietta Thornwyck** y de padre desconocido.* 
+        *Entregado a la familia Hobbs”*.
+
+  # ---------------- sala_de_armaduras ----------------
+  - lugar: sala_de_armaduras  # A1
+    reverso:
+      titulo: "Armadura fuera de sitio"
+      texto: |
+        Una armadura de 1415 yace en el suelo, a tres pasos de su pedestal, con la espada desenvainada. En el polvo hay huellas de pies metálicos, como si hubiera caminado.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: sala_de_armaduras  # A2
+    reverso:
+      titulo: "Apuntes a lápiz"
+      subtitulo: Objeto personal de Hester Wilde
+      texto: |
+        Apuntes con letra de mujer, muy cuidada y elegante:
+
+        *“Hueste de Hierro: faltan las palabras.*
+        *Están grabadas en el reverso de la Estrella”.* 
+        
+
+  - lugar: sala_de_armaduras  # A3
+    reverso:
+      titulo: "Cuchillo en una armadura"
+      texto: |
+        Escondido dentro del yelmo de una armadura, envuelto en un paño: 
+        un cuchillo de trinchar de la **cocina**, manchado de sangre seca.
+
+  - lugar: sala_de_armaduras  # A4
+    reverso:
+      titulo: "Frasco en una armadura"
+      texto: |
+        Dentro de la coraza de una armadura: un pequeño frasco de cristal, que cabe en la palma de la mano, con restos de agua y una costra de sal y arena. En el fondo quedan un corazón diminuto, oscuro y reseco, del tamaño de una almendra, y un mechón de pelo gris y corto atado con hilo rojo.
+
+  # ---------------- habitacion_del_profesor ----------------
+  - lugar: habitacion_del_profesor  # P1
+    reverso:
+      titulo: "Tabaquera de plata"
+      subtitulo: Objeto personal de E. K. · Objeto de plata
+      texto: |
+        Lleva grabadas las iniciales *“E. K.”*. 
+        Dentro, tabaco y un atacador de pipa. Si sabes alemán, reconoces el olor a tabaco Brinkmann, una marca alemana que no se vende en Inglaterra.
+
+  - lugar: habitacion_del_profesor  # P2
+    reverso:
+      titulo: "Cama sin deshacer"
+      texto: |
+        Nadie ha dormido en ella. Junto a la cama, unos zapatos con polvo blanco de yeso, como el de la escalera de la **torre norte**.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: habitacion_del_profesor  # P3
+    reverso:
+      titulo: "Libro hueco"
+      texto: |
+        Unos *Sermones del Kent pantanoso* con las páginas vaciadas por dentro para albergar un compartimento secreto. 
+        El hueco está vacío, pero conserva la silueta de una llave pequeña y restos de cera.
+
+  - lugar: habitacion_del_profesor  # P4
+    reverso:
+      titulo: "Billete de tren"
+      texto: |
+        Impreso, con el origen, el destino y la fecha: 
+        *“HARWICH–SALTMERE · 14 SEPT.”* 
+        Harwich está en la costa, muy lejos de Oxford.        
+        
+        Escrito a mano por detrás y casi invisible: *“U-113 Strand Thornwyck 21.9. Mitternacht”.* Si sabes alemán, entiendes: *“U-113, playa de Thornwyck, 21 de septiembre a medianoche”.*
+
+  - lugar: habitacion_del_profesor  # P5
+    reverso:
+      titulo: "La *Gaceta de Saltmere*"
+      texto: |
+        Está abierta por una página concreta:
+        
+        *16 de septiembre.* 
+        *“Hallado en las vías del tren el cuerpo de un hombre, sin ropa ni documentación.*
+        *La policía pide colaboración”.*
+
+  # ---------------- habitacion_de_ingrid ----------------
+  - lugar: habitacion_de_ingrid  # I1
+    reverso:
+      titulo: "Rosario y breviario"
+      subtitulo: Objeto personal de Ingrid Vossberg
+      texto: |
+        Sobre la mesilla, un rosario de cuentas de madera y un breviario en noruego. Está nuevo, sin marcas de uso. Algo muy raro en una monja.
+
+  - lugar: habitacion_de_ingrid  # I2
+    reverso:
+      titulo: "Carta de la Cruz Roja"
+      texto: |
+        Una carta de la Cruz Roja británica que acredita a la hermana **Ingrid Vossberg** como refugiada noruega, llegada en junio. 
+        Todo parece en regla. Pero el nombre ha sido cuidadosamente manipulado.
+
+  - lugar: habitacion_de_ingrid  # I3
+    reverso:
+      titulo: "Manual de noruego"
+      subtitulo: Objeto personal de Ingrid Vossberg
+      texto: |
+        Bajo el colchón, un librito muy subrayado: *Norsk for begynnere* (noruego para principiantes). En los márgenes, notas a lápiz en alemán: *“Nicht vergessen: Tromsø, nicht Trondheim”*. 
+        Si sabes alemán, entiendes: 
+        *“No olvidar: Tromsø, no Trondheim”*.
+
+  - lugar: habitacion_de_ingrid  # I4
+    reverso:
+      titulo: "Cápsula de cianuro"
+      texto: |
+        Escondida en el dobladillo de un hábito de repuesto, colgado en el armario: una cápsula de cristal diminuta que huele a almendras amargas. Cianuro. Los espías la llevan para no ser capturados con vida.
+
+  - lugar: habitacion_de_ingrid  # I5
+    reverso:
+      titulo: "Pintalabios con doble fondo"
+      texto: |
+        Un pintalabios en una monja ya es raro. Dentro, en lugar de carmín, un microfilme enrollado: el plano de un castillo con la **cripta** marcada y una flecha hacia el mar, con una palabra en alemán: *“Grotte”*. 
+        Si sabes alemán, entiendes: *“Gruta”*.
+
+  # ---------------- habitacion_del_servicio ----------------
+  - lugar: habitacion_del_servicio  # SV1
+    reverso:
+      titulo: "Túnica de sectaria"
+      subtitulo: Objeto personal de Agnes Dagget
+      texto: |
+        En el baúl de la cocinera, **Agnes Dagget**, entre delantales almidonados: 
+        una túnica verde con una cabeza de pulpo con ojos cerrados bordada en el pecho.
+
+  - lugar: habitacion_del_servicio  # SV2
+    reverso:
+      titulo: "Mensaje para Toby"
+      subtitulo: Objeto personal de Molly Pike
+      texto: |
+        Bajo la almohada del catre de **Molly Pike**, la doncella, una nota sin terminar con letra redonda y temblorosa:
+        
+        *“Toby, ten cuidado con tu padre. Esta noche…”*.
+
+  - lugar: habitacion_del_servicio  # SV3
+    reverso:
+      titulo: "Libreta de Molly"
+      subtitulo: Objeto personal de Molly Pike
+      texto: |
+        En la mesilla de **Molly Pike**, la doncella: 
+        una libreta llena de dibujos de una ciudad bajo el agua y las palabras *“Yo seré la Voz”*. 
+
+        En la última página, dibujado, un chico rubio con cara de estúpido y el cuerpo de un sapo.
+
+  - lugar: habitacion_del_servicio  # SV4
+    reverso:
+      titulo: "Medallón de la señora Dagget"
+      subtitulo: "Anhelo escrito · Objeto personal de Agnes Dagget"
+      texto: |
+        Un medallón con tentáculos que estaba oculto bajo el colchón de la cama de la cocinera, **Agnes Dagget**. 
+        
+        En el reverso, grabado a punta de cuchillo: 
+        *“Todo es por ti, Tom”*.
+
+  - lugar: habitacion_del_servicio  # SV5
+    reverso:
+      titulo: "Delantal de la señora Dagget"
+      texto: |
+        En el bolsillo del delantal de la cocinera, **Agnes Dagget**, hay un frasquito con restos de adormidera molida y una nota torpemente escrita: 
+        
+        *“Que esta noche*
+        *duerman todos”*.
+
+  - lugar: desvan  # DS2 (antes SV6)
+    reverso:
+      titulo: "Escoba"
+      subtitulo: Objeto personal de Alfie
+      texto: |
+        Apoyada en un rincón, donde la dejó **Alfie**, el hombre para todo: 
+        una escoba vieja de ramas de brezo, con el mango pulido por el uso. 
+        Puede encantarse con el **Encantamiento de vuelo**.
+      pie: Si se encanta, cambia esta carta por la “Carta especial C”.
+
+  - lugar: desvan  # EV (objeto encantado: no se baraja; sustituye a DS2)
+    sin_logo: true  # no se roba investigando: sin logo
+    anverso:
+      subtitulo: Carta especial C
+    reverso:
+      titulo: "Escoba voladora"
+      subtitulo: Objeto encantado volador · Objeto personal de Alfie
+      texto: |
+        Apoyada en un rincón: 
+        una escoba vieja de ramas de brezo, con el mango pulido por el uso.
+        Quien guarde esta carta puede volar a la **torre norte**, a la **habitación de Lady Henrietta**, a la **habitación de Ingrid** y al **Enclave oculto del pantano**, e investigarlos.
+
+  - lugar: habitacion_del_servicio  # SV7
+    reverso:
+      titulo: "Cuchillo ensangrentado"
+      subtitulo: Objeto personal de Molly Pike
+      texto: |
+        Envuelto en un trapo, bajo el colchón de **Molly Pike**, la doncella: 
+        un cuchillo pequeño de pelar, con sangre seca en la hoja. Hay plumas pegadas al trapo.
+
+  # ---------------- cuarto_de_los_niños ----------------
+  - lugar: cuarto_de_los_niños  # N1
+    reverso:
+      titulo: "Jersey de Freddie"
+      subtitulo: Objeto personal de Freddie Hollis
+      texto: |
+        Tirado bajo la cama de **Freddie**, un jersey con la manga manchada de chocolate. Huele raro, amargo.
+
+  - lugar: cuarto_de_los_niños  # N2
+    reverso:
+      titulo: "Dibujo del sueño de Kitty"
+      subtitulo: "Objeto personal de Sam Hollis"
+      texto: |
+        Una señora elegante vuela colgada de un paraguas sobre un viento con cara de nube. Debajo, en mayúsculas torcidas: 
+        *“SUEÑO DE KITTY”*.
+
+  - lugar: cuarto_de_los_niños  # N3
+    reverso:
+      titulo: "Diario de sueños de Kitty"
+      subtitulo: Objeto personal de Kitty Hollis
+      texto: |
+        Un cuaderno escolar con letra redonda de niña:
+        *“He vuelto a soñar con una ciudad debajo del mar. Alguien canta y el agua se mueve al compás”.*
+        *“Anoche soñé con una señora mayor que se ahogaba en una habitación llena de libros, pero no había agua por ningún sitio”*.
+        La última línea, con la tinta aún fresca y la letra temblorosa: 
+        *“Aquelarre: volvemos a ser siete”*.
+
+  - lugar: cuarto_de_los_niños  # N4
+    reverso:
+      titulo: "Cama de latón"
+      texto: |
+        Una vieja cama de latón, con un barrote sin pomo. En las patas, barro de Londres y gravilla del patio; entre las sábanas, una hoja de plátano de **Portobello Road**.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- cabaña ----------------
+  - lugar: cabaña  # C1
+    reverso:
+      titulo: "Túnica verde de adulto"
+      subtitulo: Objeto personal de Silas Marsh
+      texto: |
+        Una túnica verde bordada con una cabeza de pulpo con ojos cerrados: el Que Duerme.
+        Es de talla de adulto.
+
+  - lugar: cabaña  # C2
+    reverso:
+      titulo: "Túnica verde de niño"
+      subtitulo: Objeto personal de Toby Marsh
+      texto: |
+        Una túnica verde bordada con una cabeza de pulpo con ojos cerrados: el Que Duerme.
+        Es de talla de niño.
+
+  - lugar: cabaña  # C3
+    reverso:
+      titulo: "Árbol genealógico"
+      texto: |
+        Las mujeres de la familia Pike desde 1703. 
+        · Arriba del todo, *“Lady Morwenna Thornwyck”*, y debajo, su hija, casada con un Pike.
+        · Anotado al margen: *“sangre de bruja”*. 
+        · Abajo, rodeada en rojo: *“Molly Pike”*, *“será la Voz”*.
+
+  - lugar: cabaña  # C4
+    reverso:
+      titulo: "Llave de hierro oxidada"
+      texto: |
+        Colgada de un clavo tras la puerta, entre redes de pesca: una llave de hierro oxidada, grande, pesada y cubierta de verdín. 
+        Abre el candado de la reja de la **Gruta**.
+
+  - lugar: cabaña  # C5
+    reverso:
+      titulo: "Mapa del pantano"
+      subtitulo: Objeto personal de Silas Marsh
+      texto: |
+        Dibujado a lápiz sobre un papel de envolver, manchado de barro: las sendas del pantano, los pasos seguros entre las charcas para llegar hasta el ídolo.
+        Permite investigar el **Enclave oculto del pantano**.
+
+  - lugar: cabaña  # C6
+    reverso:
+      titulo: "Letanía para el fin de los tiempos"
+      texto: |
+        Papel amarillento, letra apretada: 
+        *“Cuando la Voz cante y el mar se retire, Él se alzará de la ciudad hundida. Las aguas hervirán y devorarán las costas; las torres de los hombres caerán como hojas secas. Quien le mire a los ojos perderá la razón, y solo sus hijos, los de la sangre del mar, reinarán sobre las ruinas. No habrá reyes ni dioses.*
+        *Solo Él, que soñaba y ya no sueña”*.
+
+  - lugar: cabaña  # C7
+    reverso:
+      titulo: "Carta con membrete de Oxford"
+      texto: |
+        Papel de *“A. Grimthorpe, Universidad de Oxford”*, escrito en inglés, con errores sutiles:
+
+        *“El Canto de las Mareas despertará*
+        *al Que Duerme*
+        *y la figurilla lo atará a nosotros.*
+        *Usted traiga la Voz y la figurilla y nosotros haremos el resto”*.
+
+  # ---------------- gruta_de_las_mareas ----------------
+  - lugar: gruta_de_las_mareas  # G1
+    reverso:
+      titulo: "La poza"
+      texto: |
+        Una poza de agua de mar comunicada con la **playa**. La arena del fondo es idéntica a la de los labios de **Lady Henrietta**.
+        Algo oscuro se agita en lo profundo.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: gruta_de_las_mareas  # G2
+    reverso:
+      titulo: "Inscripción"
+      texto: |
+        Grabado en la roca,
+        junto a la poza y de forma tosca: 
+
+        *“Cuando*
+        *la sangre de un sacrificio*
+        *se vierta en esta poza*        
+        *y una voz*
+        *con sangre de bruja*
+        *entone el Canto de las Mareas*
+        *el Que Duerme despertará.*
+        
+        *Y quien sostenga su imagen de piedra negra podrá mandarle”.*
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- perimetro_del_castillo ----------------
+  - lugar: perimetro_del_castillo  # PE1
+    reverso:
+      titulo: "Nos están rodeando"
+      texto: |
+        Entre los setos, los muros del huerto y las rocas del acantilado, unas sombras avanzan de una cobertura a otra, poco a poco, hasta rodear el castillo. Es un pequeño comando alemán, con uniformes de camuflaje, la cara tiznada y fuertemente armado. No atacan: se ocultan, se apostan y esperan órdenes.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- playa ----------------
+  - lugar: playa  # PL1
+    reverso:
+      titulo: "Huellas que salen del mar"
+      texto: |
+        Tres pares de huellas de botas de goma salen del agua y suben hasta la orilla. Desde allí van hacia las rocas bajo el castillo y se pierden.
+        Las olas borran poco a poco las huellas.
+      pie: "**Retira esta carta del juego**"
+
+  - lugar: playa  # PL2
+    reverso:
+      titulo: "Bote de goma"
+      texto: |
+        Escondido entre las rocas, un bote de goma grande, abandonado, con los remos dentro. En la lona, medio borrado: *“Kriegsmarine”*.
+        Hay manchas de sangre en el bote. Los que lo usaron no llegaron muy lejos.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: playa  # PL3
+    reverso:
+      titulo: "Los marineros mutilados"
+      texto: |
+        Entre las rocas yacen dos marineros alemanes con uniforme de la Kriegsmarine, mutilados por alguna criatura con garras. 
+        Alrededor, en la arena, huellas palmeadas que salen del mar y vuelven a él.
+        Las olas se van llevando los cuerpos poco a poco. El mar los reclama.
+      pie: "**Retira esta carta del juego**"
+
+  - lugar: playa  # PL4
+    reverso:
+      titulo: "Caja de bengalas"
+      texto: |
+        Tirada en la arena, una caja salpicada de sangre y llena de bengalas de señales con el águila de la Kriegsmarine, todas empapadas y llenas de arena: ninguna sirve ya. Servían para pedir ayuda a un barco… o a un submarino que ha emergido. Quien las traía sufrió un amargo final.
+
+  # ---------------- enclave_oculto_del_pantano ----------------
+  - lugar: enclave_oculto_del_pantano  # PA1
+    reverso:
+      titulo: "Ofrenda entre las cenizas"
+      subtitulo: "Anhelo escrito · Objeto personal de Agnes Dagget"
+      texto: |
+        Alrededor del ídolo hay siete hogueras apagadas. 
+        En una, medio quemada, la foto de un soldado joven: 
+        *“Tom, vuelve”*.
+
+  - lugar: enclave_oculto_del_pantano  # PA2
+    reverso:
+      titulo: "Figurilla de ónice"
+      subtitulo: Reliquia de gran valor
+      texto: |
+        Al hundir la mano en el fango, junto a las raíces de un sauce muerto, tocas algo frío y liso: una talla negra de una bestia alada con tentáculos, del tamaño de una mano.
+
+  - lugar: enclave_oculto_del_pantano  # PA3
+    reverso:
+      titulo: "Olor a incienso"
+      texto: |
+        Entre las hogueras apagadas flota todavía un olor a incienso muy fuerte y peculiar, dulzón y salado a la vez. No se parece a nada que hayas olido antes.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: enclave_oculto_del_pantano  # PA4
+    reverso:
+      titulo: "Intercambio de cuerpos"
+      subtitulo: Conjuro
+      texto: |
+        Medio enterrada en el fango, una caja de plomo sellada con cera. Dentro, un pergamino muy antiguo:
+        “Sostén bronce en una mano, algo que le pertenezca en la otra y pronuncia las palabras: *Anima mea in te, anima tua in me!*”.
+        Con sangre de bruja, un *Objeto de bronce* y el *Objeto personal* de otro jugador, puedes lanzarlo sobre él **en una fase de investigación**: vuestras almas cambian de cuerpo.
+      pie: Si alguien lo utiliza, cambia esta carta por la “Carta especial G”.
+
+  - lugar: enclave_oculto_del_pantano  # CG (no se baraja; sustituye a PA4)
+    sin_logo: true  # no se roba investigando: sin logo
+    anverso:
+      subtitulo: Carta especial G
+    reverso:
+      titulo: "Almas intercambiadas"
+      texto: |
+        *Un escalofrío, un mareo y…* 
+        *miras el mundo con otros ojos.*        
+        Dejaos leer la ficha del otro. Compartid la información y planes que tenéis **hasta ahora**. Cada jugador conservará su cuerpo (aspecto, habilidades, cartas y acción final), **pero** deberá actuar **como si fuera el otro jugador** y luchará solo por los objetivos **del otro**, que serán los que le cuenten al final de la partida.
+      pie: Sacad esta carta de la partida
+
+  # ---------------- comedor ----------------
+  - lugar: comedor  # CO1
+    reverso:
+      titulo: "Tarjeta de visita perdida"
+      subtitulo: Objeto personal de Edmund Fenwick
+      texto: |
+        Decorada con el águila 
+        de un famoso banco alemán:
+
+        *“Edmund Fenwick. Bankkaufmann.* 
+        *Deutsche Bank, Filiale Wien”.* 
+
+        Si sabes alemán, entiendes: 
+
+        *“Edmund Fenwick.* 
+        *Empleado de banca.*
+        *Sucursal de Viena*
+        *del Banco Alemán”.*
+
+  - lugar: comedor  # CO2
+    reverso:
+      titulo: "Cerillas de la Taberna del Ancla"
+      texto: |
+        Bajo el aparador, una caja de cerillas de la Taberna del Ancla, de Blackmoor. 
+        Por dentro, a lápiz: “12 de Burdeos, jueves, por la puerta de atrás”.
+
+  # ---------------- torre_sur ----------------
+  - lugar: torre_sur  # TS1
+    reverso:
+      titulo: "Inscripción en la piedra"
+      texto: |
+        Grabado en el muro, firmado *“Morwenna, 1703”*:
+        *“Que no está muerto lo que puede yacer eternamente.*
+        *Que las aguas sellen su tumba.*
+        *Que ningún canto lo despierte* 
+        *ni campana quiebre las aguas”.*
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: torre_sur  # TS2
+    reverso:
+      titulo: "Sangre y plumas"
+      texto: |
+        En las losas, manchas de sangre seca, huesos de animales y plumas de palomas y otras aves. 
+        Alguien ha matado aquí más de una vez, y no hace mucho.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: torre_sur  # TS3
+    reverso:
+      titulo: "Llave dorada"
+      texto: |
+        Escondida en una grieta del muro: una llave dorada de latón (falso oro) con el escudo de los Thornwyck, atada a un trozo de cordón roto. 
+        Abre la **habitación de Lady Henrietta**.
+
+  - lugar: torre_sur  # TS4
+    reverso:
+      titulo: "Osario"
+      texto: |
+        En un hueco medio tapiado bajo la escalera hay un revoltijo de cadáveres y huesos de ratas y aves, algunos todavía con plumas y pelo. Debajo de los huesos de animales, el esqueleto de un hombre joven que llevará medio siglo muerto, con jirones de una librea del castillo y una costilla mellada a la altura del corazón, como por un cuchillo.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- cripta ----------------
+  - lugar: cripta  # CR1
+    reverso:
+      titulo: "Huellas de barro gris"
+      texto: |
+        De un hombre, de una mujer y de un niño, con conchas diminutas. Van del fondo de la **cripta** a la escalera de la **cocina**. El barro está seco y agrietado: no son de esta noche.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: cripta  # CR2
+    reverso:
+      titulo: "Altar de los Seis Cuernos"
+      texto: |
+        Una losa de basalto con canales labrados que, según el **profesor Grimthorpe**, “no fueron pensados para el agua de lluvia”. Los canales descienden hacia otra sala, a un nivel inferior, y se pierden roca adentro. Parece que llevan a una gruta inundable.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: cripta  # CR3
+    reverso:
+      titulo: "Túnel secreto"
+      texto: |
+        Detrás del altar, una losa desplazada deja ver la boca de un túnel que desciende hacia el rumor del mar y lleva a la **Gruta**. Huele a sal y a algas. Desde ahora conoces el túnel secreto: en la Fase 2, cuando baje la marea, puedes investigar la **Gruta**. 
+        Ya no necesitas la **Llave de hierro** para acceder.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: cripta  # CR5
+    reverso:
+      titulo: "Relicario de Thornwyck"
+      texto: |
+        En un nicho, un cuaderno con tapas de hule y la letra de **Lady Henrietta**: “I. El Códice de Blackmoor: en la biblioteca, bajo llave. II. Lo que Abramelin trajo de la ciudad hundida: donde lo guardó quien lo guardó antes que yo. III. La talla negra: el viejo Marsh la escondió en el pantano y se llevó el secreto a la tumba. Mejor así. Nada de esto debe salir de Thornwyck”.
+
+  - lugar: cripta  # CR6
+    reverso:
+      titulo: "Figurilla de bronce"
+      subtitulo: Objeto de bronce
+      texto: |
+        Sobre una repisa, entre urnas votivas cubiertas de polvo: una talla de bronce cubierta de verdín, del tamaño de una mano, que representa a la bestia, con la cabeza llena de tentáculos, las alas plegadas y el cuerpo hinchado. En la base, finamente grabada, una frase: *“No está muerto lo que puede yacer eternamente”*.
+
+  - lugar: cripta  # CR7
+    reverso:
+      titulo: "Tumba de Lady Morwenna"
+      texto: |
+        Una losa de pizarra con el escudo de los Thornwyck: “Lady Morwenna Thornwyck, guardiana. 1731. Cuando cantó la Voz, Lady Morwenna hizo subir el mar sobre la Gruta, y la Voz calló”. Debajo, con otra letra: “Le bastaron una esfera de metal y un anhelo escrito. Sus palabras se guardan en los libros, por si fueran necesarias una vez más”.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- portobello_road ----------------
+  - lugar: portobello_road  # PR1
+    reverso:
+      titulo: "Hoja suelta de un libro en una tienda de magia"
+      texto: |
+        El texto no se entiende, pero en el margen alguien ha escrito: “…las palabras que hay que pronunciar en el conjuro de la Hueste de Hierro… se encuentran en la Estrella de Abramelin, grabadas en su reverso, y solo puede leerlas quien crea en ellas y lleve sangre de bruja en las venas”.
+
+  - lugar: portobello_road  # PR2
+    reverso:
+      titulo: "Escaparate del fotógrafo"
+      texto: |
+        Una foto de 1910 en un parque de Londres: una niñera con paraguas y dos niños. La niñera es idéntica a **Mabel Thistlewood**, sin una arruga de diferencia. Al pie: “Llegó con el viento del este”.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: portobello_road  # PR3
+    reverso:
+      titulo: "Periódico en un puesto"
+      texto: |
+        Diario londinense, edición de la tarde del 21 de septiembre: “Identificado el cadáver hallado en las vías del tren de Saltmere. Es el profesor Aloysius Grimthorpe, de Oxford. Lo arrojaron al paso del tren después de despojarlo de su ropa, su documentación y su equipaje”.
+
+  - lugar: portobello_road  # PR4
+    reverso:
+      titulo: "Brújula de níquel"
+      subtitulo: Objeto encantado
+      texto: |
+        En el escaparate de la casa de empeños del señor Ruble, una brújula de níquel que parece estropeada: su aguja gira sin rumbo.
+        Sigues la orientación de la aguja, que no deja de moverse, hasta un escondite.
+      pie: "Coge la “Carta especial E” de las cartas apartadas (sin gastar token) y cambia esta carta por la “Carta especial D”."
+
+  - lugar: portobello_road  # PR5
+    reverso:
+      titulo: "Invisibilidad"
+      subtitulo: "Conjuro"
+      texto: |
+        En la trastienda de una tienda de magia, un pergamino doblado: “Invisibilitas”. Solo lo puede lanzar sobre sí mismo alguien con sangre de bruja, una sola vez, durante una fase de investigación. Anúncialo en voz alta y ponte un pañuelo en la cabeza: nadie te ve, pero puedes moverte y escuchar. No puedes investigar, robar, usar habilidades ni dar, recibir o enseñar cartas. La invisibilidad acaba en cuanto hablas o interactúas con alguien, o termina la fase de investigación. Después, esta carta sale de la partida.
+
+  - lugar: portobello_road  # BR (no se baraja; sustituye a PR4)
+    sin_logo: true  # no se roba investigando: sin logo
+    anverso:
+      subtitulo: Carta especial D
+    reverso:
+      titulo: "Brújula de níquel rota"
+      subtitulo: "Anhelo escrito"
+      texto: |
+        La aguja ha saltado de su eje junto con la tapa de cristal que la sujetaba. La brújula se ha roto y no se puede arreglar. Bajo la tapa ahora se leen unas palabras grabadas en el metal: “Ojalá te haga rico”.
+
+  - lugar: cocina  # BD (no se baraja; la da la Brújula de níquel, PR4)
+    sin_logo: true  # no se roba investigando: sin logo
+    anverso:
+      subtitulo: Carta especial E
+    reverso:
+      titulo: "Bolsa de diamantes"
+      subtitulo: Objeto de gran valor
+      texto: |
+        Al fondo de la despensa, una lata sin abrir del té favorito de la **señora Dagget**. Bajo las hojas de té, una bolsita de terciopelo con una docena de diamantes y una nota con la letra de **Lady Henrietta**: “Querida Agnes: para cuando yo falte, mis diamantes, para tu nieta Molly. Con cariño, Henrietta”.
+
+  # ---------------- cuadro_de_mujer_inquietante ----------------
+  - lugar: cuadro_de_mujer_inquietante  # CU1
+    reverso:
+      titulo: "Diario de Lady Morwenna"
+      texto: |
+        “Los Marsh bajaron a la Voz a la Gruta. Para callarla tuve que hundir en el mar el pueblo entero. Pronuncié las palabras que hacen subir el mar. Sabedlo: si alguien que la quiere la retiene, la Voz callará”.
+      pie: "Compartimento oculto tras el cuadro"
+
+  - lugar: cuadro_de_mujer_inquietante  # CU3
+    reverso:
+      titulo: "Nota escrita con tinta azul"
+      texto: |
+        Alguien ha dejado una nota escrita, pero está al revés, como si se viera en un espejo: “Lo que el ojo no alcanza en el pasillo, el espejo lo devuelve”.
+      pie: "Compartimento oculto tras el cuadro"
+
+  - lugar: cuadro_de_mujer_inquietante  # CU2
+    reverso:
+      titulo: "Amuleto del corazón cerrado"
+      subtitulo: Objeto mágico de gran valor
+      texto: |
+        Un corazón de hierro frío, ennegrecido, cerrado con una llave diminuta y grabado con runas. Al dorso: “Que nadie entre en él sin permiso. M. T.”. Quien guarde esta carta es inmune a la Maldición del enamorado y a cualquier otra brujería del corazón, y rompe cualquier hechizo de amor que ya sufra.
+      pie: "Compartimento oculto tras el cuadro"
+
+  - lugar: cuadro_de_mujer_inquietante  # CU4
+    reverso:
+      titulo: "Símbolo Arcano"
+      subtitulo: Conjuro
+      texto: |
+        Una hoja de pergamino con un signo extraño trazado en tinta roja y, debajo, la letra de **Lady Morwenna**: “Ningún hijo del mar cruzará este signo. Grabadlo en la boca de la Gruta”. Quien guarde esta carta tiene el conjuro del Símbolo Arcano. Solo puede inscribirlo, en el desenlace, alguien con sangre de bruja.
+      pie: "Compartimento oculto tras el cuadro"
+
+  # ---------------- escondite_secreto_magico ----------------
+  - lugar: escondite_secreto_magico  # ES1 (ESCONDITE MÁGICO: mazo propio de una carta, sin tapa: es una carta especial, no se roba; la coge directamente quien tenga el Espejo de mano)
+    sin_logo: true  # no se roba investigando: sin logo
+    anverso:
+      titulo: Escondite secreto mágico
+      subtitulo: Carta especial F
+    reverso:
+      titulo: "La Estrella de Abramelin"
+      subtitulo: Reliquia
+      texto: |
+        En el **escondite secreto** que solo se revela en el espejo de mano de **Lady Henrietta** hay un medallón de piedra verde marina, envuelto en un pañuelo. En el reverso tiene palabras grabadas en una lengua antigua: “FERRUM VIGILET, SURGANT CUSTODES”.
+
+  # ---------------- baños ----------------
+  - lugar: baños  # BA1
+    reverso:
+      titulo: "Frasco de tinte para el pelo"
+      texto: |
+        Oculto en el botiquín. Tinte para el pelo con la etiqueta en alemán: “Haarfarbe, grau”. Si sabes alemán, entiendes: “Tinte para el pelo, gris”. Alguien se ha puesto canas que no tenía.
+
+  - lugar: baños  # BA2
+    reverso:
+      titulo: "Llave de plata"
+      subtitulo: Objeto de plata
+      texto: |
+        Pegada con cera bajo el lavabo: una llave pequeña y brillante con el escudo de los Thornwyck. Abre la **torre norte**.
+
+  - lugar: baños  # BA3
+    reverso:
+      titulo: "Toalla de baño"
+      texto: |
+        Una toalla grande y gruesa, bordada con el escudo de los Thornwyck. Tiene el tamaño justo de una alfombra pequeña: puede servir de alfombra para el Encantamiento de vuelo.
+      pie: Si se encanta, cambia esta carta por la “Carta especial B”.
+
+  - lugar: baños  # TV (objeto encantado: no se baraja; sustituye a BA3)
+    sin_logo: true  # no se roba investigando: sin logo
+    anverso:
+      subtitulo: Carta especial B
+    reverso:
+      titulo: "Toalla de baño voladora"
+      subtitulo: Objeto encantado volador
+      texto: |
+        Una toalla grande y gruesa, bordada con el escudo de los Thornwyck. Tiene el tamaño justo de una alfombra pequeña.
+        Quien guarde esta carta puede volar a la **torre norte**, a la **habitación de Lady Henrietta**, a la **habitación de Ingrid** y al **Enclave oculto del pantano**, e investigarlos.
+
+  # ---------------- sala_de_estar ----------------
+  - lugar: sala_de_estar  # SE1
+    reverso:
+      titulo: "Cuadro de mujer inquietante"
+      texto: |
+        Retrato de una mujer de negro con los ojos fijos en ti. 
+        Al examinar el marco, descubres que el cuadro tiene bisagras, como una puerta, y guarda un compartimento secreto. Roba una carta del mazo “Cuadro de mujer inquietante” sin gastar un token. Si el mazo está vacío, el compartimento también lo está: no robas nada.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: sala_de_estar  # SE2
+    reverso:
+      titulo: "Restos en la chimenea"
+      subtitulo: "Anhelo escrito"
+      texto: |
+        Entre las ascuas, un sobre medio quemado con matasellos de Lisboa. Dentro, otro sobre de Viena. Se lee:
+        “Lieber Edmund, wir erwarten dich in Wien”.
+        Si sabes alemán, entiendes: 
+        “…querido Edmund, en Viena te esperamos…”.
+
+  - lugar: sala_de_estar  # SE3
+    reverso:
+      titulo: "Partida de ajedrez interrumpida"
+      texto: |
+        Un tablero con una partida a medias y una libreta con las jugadas: “Lady H. contra E. K. Sábado, a mediodía”. Él anota los caballos con una “S” y los alfiles con una “L”, nunca con “N” y “B”, como se hace en inglés. Si sabes alemán, reconoces la notación alemana: “S” de *Springer* (caballo) y “L” de *Läufer* (alfil).
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: sala_de_estar  # SE4
+    reverso:
+      titulo: "Ceniza de pipa en el cenicero"
+      texto: |
+        En el cenicero de plata junto a la mesa de ajedrez, ceniza de pipa y unas hebras sin quemar. Si sabes alemán, reconoces el olor a tabaco Brinkmann, una marca alemana que no se vende en Inglaterra.
+
+  # ---------------- habitacion_de_hester ----------------
+  - lugar: habitacion_de_hester  # HE1
+    reverso:
+      titulo: "Sombrerera"
+      texto: |
+        Dentro hay un conejo atigrado con el collar del gato del castillo: “Tiberius”.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: habitacion_de_hester  # HE2
+    reverso:
+      titulo: "Sobre de la Academia Wexford"
+      subtitulo: Objeto personal de Hester Wilde
+      texto: |
+        Bajo la almohada de una cama deshecha, un sobre con matasellos de julio de 1940, dirigido a la Srta. H. Wilde, Little Wickham. Dentro, una circular: “Lamentamos comunicarle que el Academia Wexford de Ciencias Ocultas por Correspondencia cierra sus puertas. Las palabras de la última lección, Hueste de Hierro, no podrán remitirse”.
+
+  - lugar: habitacion_de_hester  # HE3
+    reverso:
+      titulo: "Encantamiento de vuelo"
+      subtitulo: Conjuro
+      texto: |
+        En la mesilla, una lección de la Academia Wexford, con la caligrafía de la Srta. Wilde en los márgenes: “Para hacer volar una escoba o una alfombra: *Pondus abi, ventus veni, volato!*”
+        Quien tenga sangre de bruja y tenga también la Escoba o la Toalla de baño puede encantarla anunciándolo en voz alta.
+      pie: "**Si alguien lo utiliza, esta carta sale de la partida.**"
+
+  - lugar: habitacion_de_hester  # HE4
+    reverso:
+      titulo: "Transformación en conejo"
+      subtitulo: Conjuro
+      texto: |
+        Una nota con la letra de la Srta. Wilde: “*Salta y menea, hocico y rabito, ¡que te conviertas en un conejito!*”
+        Quien tenga sangre de bruja puede lanzarlo sobre otro jugador: durante unos segundos se convierte en conejo, no puede hablar ni investigar y debe actuar como tal. Al transformarse deja caer una carta al azar, que se queda quien lanzó el conjuro.
+      pie: "**Si alguien lo utiliza, esta carta sale de la partida.**"
+
+  # ---------------- habitacion_de_alice ----------------
+  - lugar: habitacion_de_alice  # HJ1
+    reverso:
+      titulo: "Hojas de pasatiempos"
+      subtitulo: Objeto personal de Alice Fenwick
+      texto: |
+        En el equipaje de **J. B.**, hojas cuadriculadas llenas de letras agrupadas de cinco en cinco, con cálculos al margen. 
+        No parecen crucigramas.
+
+  - lugar: habitacion_de_alice  # HJ2
+    reverso:
+      titulo: "Orden de misión"
+      texto: |
+        Oculta en un doble fondo de un bolso, en papel timbrado del Ministerio de la Guerra, con la referencia “B.1/JB”: “Aproveche su viaje a Thornwyck. Desde el día 14 se captan transmisiones cifradas de onda corta desde la costa de Blackmoor. Localice el transmisor y a quien lo utilice. Vigile también a su hermano, Edmund Fenwick: la censura postal nos informa de su correspondencia con Viena. Destrúyase tras su lectura. G. M. Liddell, director de la División B”.
+
+  # ---------------- habitacion_de_edmund ----------------
+  - lugar: habitacion_de_edmund  # HM1
+    reverso:
+      titulo: "Carta manuscrita"
+      subtitulo: Objeto personal de Mabel Thistlewood
+      texto: |
+        Se encuentra en una maleta con las iniciales **M. B.**.
+        Contenido de la carta:
+        “Queridos Alice y Edmund: he soñado que tenéis algo importante que hacer en Thornwyck. 
+        Venid antes del equinoccio.
+        Siempre vuestra institutriz, **M. P.**”.
+
+  - lugar: habitacion_de_edmund  # HM2
+    reverso:
+      titulo: "Libro nazi dedicado"
+      subtitulo: Objeto personal de Edmund Fenwick
+      texto: |
+        En una maleta con las iniciales **M. B.**, bajo un doble fondo oculto, 
+        un ejemplar de *Mein Kampf* (la biblia de los nazis) dedicado: 
+        “Für Edmund, einen wahren Freund. A. H.”. 
+        Si sabes alemán, entiendes: 
+        “Mi Lucha. Para Edmund, un verdadero amigo”.
+
+  - lugar: habitacion_de_edmund  # HM3
+    reverso:
+      titulo: "Carta del prestamista"
+      subtitulo: Objeto personal de Edmund Fenwick
+      texto: |
+        Arrugada sobre la cama: 
+        “Señor Fenwick: me importa un pimiento que no tenga empleo en Londres. No hay más plazos. 
+        Su deuda asciende ya a 740 libras. 
+        Si el día 30 no ha pagado, mis hombres irán a cobrársela de otra manera. 
+        H. Crane, préstamos y empeños, Whitechapel”.
+
+
+  # ---------------- habitacion_del_capitan ----------------
+  - lugar: habitacion_del_capitan  # HA1
+    reverso:
+      titulo: "Guantes de motorista"
+      subtitulo: Objeto personal de Richard Hawke
+      texto: |
+        Sobre la cama, unos guantes de cuero que huelen bastante a gasolina, con las puntas chamuscadas.
+
+
+  # ---------------- viejo_blackmoor ----------------
+  - lugar: viejo_blackmoor  # VB1
+    reverso:
+      titulo: "Campanario hundido"
+      texto: |
+        Entre el fango que ha dejado la marea asoma la torre de una iglesia. La campana, cubierta de algas y lapas, aún cuelga de su yugo. De pronto, alguien (o algo) empieza a tocarla. Huyes a toda prisa.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: viejo_blackmoor  # VB2
+    reverso:
+      titulo: "Figurilla de plata"
+      subtitulo: Reliquia de gran valor · Objeto de plata
+      texto: |
+        Una casa de piedra sin tejado. Sobre el dintel, todavía legible: “Marsh, 1688”. Semienterrada en el patio, una talla de plata ennegrecida, del tamaño de un puño, que representa a la bestia, con la cabeza llena de tentáculos, las alas plegadas y el cuerpo hinchado.
+        Al cogerla, en la penumbra de la casa se mueve algo y te observa: una figura chorreante, de ojos que no parpadean. La figura se acerca tambaleante. Huyes.
+
+  - lugar: viejo_blackmoor  # VB3
+    reverso:
+      titulo: "Un anillo de bronce"
+      subtitulo: Objeto de bronce
+      texto: |
+        En el fango de la plaza, decenas de huellas palmeadas, recientes, que van y vienen del mar. Medio enterrado entre las huellas, un extraño anillo de bronce. En el interior lleva grabado: *“Dominus Marsh, dux et pastor aestuum”* (“Señor Marsh, guía y pastor de las mareas”).
+
+  - lugar: viejo_blackmoor  # VB4
+    reverso:
+      titulo: "Exvoto de bronce"
+      subtitulo: Anhelo escrito · Objeto de bronce
+      texto: |
+        Clavada en la puerta de la iglesia, una placa de bronce con una súplica grabada a punzón: 
+        *“Que el mar nos devuelva a nuestros hijos. Blackmoor, 1703”*.
+
+  - lugar: viejo_blackmoor  # VB5
+    reverso:
+      titulo: "Los Profundos"
+      texto: |
+        Por las calles anegadas aparecen unos extraños seres anfibios. Caminan erguidos, pero encorvados. Tienen boca ancha sin labios, ojos saltones que no parpadean, piel escamosa, agallas en el cuello y manos y pies palmeados. Huelen a pescado podrido. 
+        Se reúnen en la plaza y, en silencio, se organizan y avanzan hacia el castillo. 
+        ¡Huyes antes de que te alcancen!
+      pie: "**Retira esta carta del juego**"
+
+  - lugar: viejo_blackmoor  # VB6
+    reverso:
+      titulo: "Esfera de cobre"
+      subtitulo: Esfera de metal
+      texto: |
+        Medio enterrada en el fango, al pie del campanario hundido: la bola de cobre que coronaba la veleta de la iglesia, verdosa y abollada, del tamaño de un puño. Se desprendió cuando el mar se tragó el pueblo, y pesa más de lo que parece.
+
+  # ---------------- paraguero_del_recibidor ----------------
+  - lugar: paraguero_del_recibidor  # PG
+    inicial: true
+    reverso:
+      titulo: "Paraguas volador"
+      subtitulo: Objeto encantado volador · Objeto personal de Mabel Thistlewood
+      texto: |
+        Un paraguas negro con mango de cabeza de loro, que parece observarte cuando no lo miras.
+        Quien guarde esta carta puede volar a la **torre norte**, a la **habitación de Lady Henrietta**, a la **habitación de Ingrid** y al **Enclave oculto del pantano**, e investigarlos.
+
+  - lugar: cuarto_de_los_niños  # BO
+    inicial: true
+    reverso:
+      titulo: "Bola de latón"
+      subtitulo: Esfera de metal · Objeto personal de Sam Hollis
+      texto: |
+        Del pomo de la cama de **Sam**. 
+        Si la enroscas, viaja adonde le pidas. 
+        Quien la tenga puede viajar en la cama, que está en la **Habitación de los niños**, a **Portobello Road** y al **Enclave oculto del pantano**, e investigarlos, siempre que quiera.
+        Se puede dar o robar como cualquier otra carta.
+
+  - lugar: habitacion_del_servicio  # LM
+    inicial: true
+    reverso:
+      titulo: "Llave maestra"
+      subtitulo: Objeto personal de Arthur Hobbs
+      texto: |
+        Un llavero con la llave maestra de Thornwyck. 
+        Abre la cerradura de plata de la **torre norte**, la cerradura de latón de la **habitación de Lady Henrietta**, la cerradura de bronce de la **habitación de Ingrid** y el candado de hierro de la **Gruta**.
+
+  - lugar: habitacion_de_alice  # GZ
+    inicial: true
+    reverso:
+      titulo: "Ganzúas"
+      subtitulo: Objeto personal de Alice Fenwick
+      texto: |
+        Un estuche de cuero con ganzúas finas, de profesional. 
+        Funcionan como una llave maestra: abren la cerradura de plata de la **torre norte**, la cerradura de latón de la **habitación de Lady Henrietta**, la cerradura de bronce de la **habitación de Ingrid** y el candado de hierro de la **Gruta**.
+
+  - lugar: habitacion_de_alice  # ID
+    inicial: true
+    reverso:
+      titulo: "Identificación como agente del MI5"
+      subtitulo: Objeto personal de Alice Fenwick
+      texto: |
+        Una cartera de piel negra con una credencial: 
+        
+        «Security Service — MI5. 
+        La portadora, Alice Fenwick, está autorizada a detener a cualquier persona en nombre de la Corona». 
+        
+        Firmado: *G. M. Liddell,*
+        *director de la División B*.
+
+  - lugar: sala_de_armaduras  # CL
+    inicial: true
+    reverso:
+      titulo: "Hueste de Hierro"
+      subtitulo: Conjuro
+      texto: |
+        La última lección de la Academia Wexford, incompleta: *“Da vida a lo inanimado, que seguirá tus órdenes”.* 
+        **Requiere:** la **Estrella de Abramelin** porque las palabras mágicas están grabadas en su reverso. Las palabras debe pronunciarlas alguien con sangre de bruja.
+      pie: Este conjuro solo surte efecto en el desenlace.
+
+  - lugar: habitacion_del_servicio  # SP
+    inicial: true
+    reverso:
+      titulo: "Transmutación batracia"
+      subtitulo: Conjuro · Objeto personal de Molly Pike
+      texto: |
+        Una hoja de cuaderno con un conjuro copiado a mano de algún viejo libro: 
+        «Para convertir a una persona en sapo **sostén su objeto personal**, señala a tu víctima y di en alto: 
+        *“Bufo, limus, verruca:*
+        *in bufonem muta!”»*.
+      pie: Si alguien lo utiliza, cambia esta carta por la “Carta especial A”.
+
+  - lugar: habitacion_del_servicio  # CA (no se baraja; sustituye a SP)
+    sin_logo: true  # no se roba investigando: sin logo
+    anverso:
+      subtitulo: Carta especial A
+    reverso:
+      titulo: "Carta especial A"
+      texto: |
+        El conjuro copiado parece contener errores: letras que faltan, palabras tachadas, renglones que se tuercen. Además, falta una página entera de explicaciones.
+        Este conjuro nunca podrá funcionar. O quizá quien lo ha lanzado no tiene sangre de bruja.
+      pie: Lee esta carta y sácala de la partida.
+
+  - lugar: habitacion_de_ingrid  # RP
+    inicial: true
+    reverso:
+      titulo: "Runa de protección"
+      subtitulo: Conjuro
+      texto: |
+        Trazada en tinta roja:
+        *“Die Schwarze Sonne schützt mich vor allem Übel!”*. 
+        Si sabes alemán, entiendes:
+        *“¡El Sol Negro me protege de cualquier mal!”.*
+        Si tienes sangre de bruja puedes anular una habilidad o conjuro que otro jugador use contra ti **solo durante la fase de investigación**, justo cuando lo va a usar: di la frase en voz alta.
+      pie: "**Si alguien lo utiliza, esta carta sale de la partida.**"
+
+  - lugar: habitacion_de_ingrid  # RQ
+    inicial: true
+    reverso:
+      titulo: "Maldición del quemado"
+      subtitulo: Conjuro
+      texto: |
+        Una hoja chamuscada por los bordes, en tinta roja:
+        “Solo a medianoche. Arroja al fuego de una chimenea algo que pertenezca a la víctima y un objeto de gran valor de vil metal (Oro), y di: *Im Namen der Schwarzen Sonne, brenne!*”.
+        Si sabes alemán, entiendes:
+        *“¡En nombre del Sol Negro, arde!”.*
+        Si tienes **sangre de bruja**, el **Objeto personal** de otro jugador y una carta de **Oro** (Objeto de gran valor), puedes lanzarlo justo antes de las acciones finales: arderá vivo con todas sus cartas.
+      pie: Este conjuro solo surte efecto en el desenlace.
+
+  - lugar: habitacion_de_ingrid  # ME
+    inicial: true
+    reverso:
+      titulo: "Maldición del enamorado"
+      subtitulo: Conjuro
+      texto: |
+        Una hoja doblada en forma de corazón, en tinta roja:
+        “Sostén algo que le pertenezca y algo de plata, mírale a los ojos y di: *Dein Herz gehört mir!*”.
+        Si sabes alemán, entiendes:
+        *“¡Tu corazón es mío!”.*
+        Si tienes **sangre de bruja**, el **Objeto personal** de otro jugador y un **Objeto de plata**, puedes lanzarlo una vez, en voz alta, durante una fase de investigación: se enamora de ti, te da una de sus cartas al azar y no podrá votarte, usar contra ti cartas que te perjudiquen ni elegirte en su acción final si te perjudica. Después, el conjuro y el Objeto de plata salen de la partida.
+
+  - lugar: habitacion_del_servicio  # MD
+    inicial: true
+    reverso:
+      titulo: "Mapa del pantano"
+      subtitulo: Objeto personal de Agnes Dagget
+      texto: |
+        Trazado con mano temblorosa en el reverso de una receta de cocina: las sendas del pantano, los pasos seguros entre las charcas y, en el centro, una cruz junto al ídolo.
+        Permite investigar el **Enclave oculto del pantano**.
+
+  - lugar: cabaña  # MT
+    inicial: true
+    reverso:
+      titulo: "Mapa del pantano"
+      subtitulo: Objeto personal de Toby Marsh
+      texto: |
+        Dibujado con lápices de colores en una hoja arrancada de un cuaderno escolar: charcas azules, cruces rojas en los pasos peligrosos y, junto al ídolo, un monigote con túnica.
+        Permite investigar el **Enclave oculto del pantano**.
+
+  - lugar: sala_de_estar  # TA
+    inicial: true
+    reverso:
+      titulo: "Baraja del tarot"
+      subtitulo: Reliquia · Objeto personal de Madame Isolde
+      texto: |
+        Una baraja del tarot muy gastada, envuelta en un pañuelo de seda negra. En la tapa de la caja, con letra cuidada: *“Madame Isolde”*.
+        Si tienes **sangre de bruja**, quien guarde esta carta puede investigar el mazo de **Visiones** tantas veces como quiera en cada fase de investigación (gastando un token cada vez), no solo una.
+
+  - lugar: sala_de_estar  # CH
+    inicial: true
+    reverso:
+      titulo: "Carta de Lady Henrietta"
+      texto: |
+        Un sobre dirigido a *“Madame Isolde, Soho, Londres”*. Dentro, con la letra de **Lady Henrietta**:
+        *“Querida Madame Isolde: le ruego que venga a Thornwyck. La necesito. Cuando miro hacia delante, solo veo un futuro borroso, cubierto de unos nubarrones terribles que se ciernen sobre este castillo, y me dicen que usted sabe ver a través de ellos. Henrietta Thornwyck”*.
+
+  # ---------------- visiones ----------------
+  - lugar: visiones  # VI1
+    anverso:
+      subtitulo: Lady Henrietta (I)
+    reverso:
+      texto: |
+        **Lady Henrietta** se ahoga en su sillón en la **biblioteca**, sin más agua a su alrededor que la que le cae de la boca. Desde una habitación, una mujer susurra muy concentrada en una lengua extraña, que no es noruego, sujetando con ambas manos un pequeño frasco lleno de agua, cabellos y algo más. Si hablas alemán, reconoces el idioma.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI2
+    anverso:
+      subtitulo: Ingrid Vossberg
+    reverso:
+      texto: |
+        **Ingrid Vossberg** se quita la toca ante un espejo y se descubre el hombro: lleva tatuado en la piel un sol negro de doce rayos. En el reflejo, ese mismo sol arde como hoguera del infierno.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI3
+    anverso:
+      subtitulo: Aloysius Grimthorpe
+    reverso:
+      texto: |
+        En el andén de Saltmere, un hombre despoja al profesor **Aloysius Grimthorpe** de su ropa, su maleta y sus papeles, y lo arroja a las vías al paso del tren. Ese hombre es el mismo que ahora se hace pasar por el profesor en Thornwyck.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI4
+    anverso:
+      subtitulo: Lady Henrietta (II)
+    reverso:
+      texto: |
+        **Lady Henrietta** porta un espejo de mano de plata de ley con el escudo de los Thornwyck finamente grabado. Lo sostiene frente a una pared del pasillo, mira la pared en el reflejo del espejo, y puede ver una pequeña puerta secreta en el muro, que antes no estaba ahí.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI5
+    anverso:
+      subtitulo: Silas Marsh o Molly Pike
+    reverso:
+      texto: |
+        **Silas Marsh** mira a **Molly Pike** con ambición y la llama “la Voz”:
+        
+        *“Con el Canto de las Mareas, tú serás la Voz que invocará a nuestro señor.*
+        *Y él nos tomará como sus hijos para gobernar este mundo infame”*.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI6
+    anverso:
+      subtitulo: Futuro (I)
+    reverso:
+      texto: |
+        Sobre un altar de piedra, un hombre mayor, alto y algo encorvado, levanta un cuchillo de caza sobre un niño flaco que tiembla y lo llama “padre”, y se lo clava en el pecho. Su sangre cae en una poza de agua de mar. Después, una mujer entona un cántico místico que retumba por toda una gruta. Del mar emerge una bestia colosal: cabeza de pulpo coronada de tentáculos, alas de murciélago y cuerpo hinchado y escamoso del tamaño de una montaña. El hombre mayor muestra en su mano una figurilla negra, y la bestia se acerca a ella.
+        La visión es borrosa y confusa.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI7
+    anverso:
+      subtitulo: Lady Morwenna Thornwyck
+    reverso:
+      texto: |
+        La mujer del cuadro, **Lady Morwenna Thornwyck**, te mira fijamente y te habla: 
+
+        *“No permitas que se realice la invocación o será el fin de todo lo que conocemos. La Bestia no puede ser controlada”.*
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI8
+    anverso:
+      subtitulo: Edmund Fenwick
+    reverso:
+      texto: |
+        **Edmund Fenwick**, de niño, lanza al aire una cometa en un parque de Londres, de la mano de su niñera (**Mabel Thistlewood**). 
+        Años después, ya hombre, lanza un libro a una pira de forma similar, bajo grandes banderas rojas con esvásticas.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI9
+    anverso:
+      subtitulo: Alice Fenwick
+    reverso:
+      texto: |
+        **Alice Fenwick**, en un despacho, descifra un mensaje con una libreta llena de códigos. Escribe una a una las letras y lee en voz alta en un perfecto alemán:
+        *“Rotkehlchen im Haus.* 
+        *Die Stimme um Mitternacht”*. 
+        Si sabes alemán, entiendes: 
+        *“El Petirrojo está en la casa.* 
+        *La Voz, a medianoche”*.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI10
+    anverso:
+      subtitulo: Lady Henrietta o Agnes Dagget
+    reverso:
+      texto: |
+        **Lady Henrietta**, mucho más joven, acaba de parir. 
+        **Agnes Dagget** hace de matrona. 
+        Un muchacho joven, que recuerda mucho a **Arthur Hobbs**, entra borracho y agresivo en la habitación y pregunta a voces por su hijo. 
+        **Agnes Dagget** no duda ni un segundo: con el cuchillo que usó para cortar el cordón umbilical apuñala en el corazón al muchacho. 
+        El bebé llora. También **Henrietta**.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI11
+    anverso:
+      subtitulo: Tres sectarios
+    reverso:
+      texto: |
+        Noche cerrada en el pantano. Alrededor de un ídolo monstruoso arden varias hogueras. 
+        Tres figuras con túnicas verdes cantan en una lengua húmeda y gutural. Un hombre mayor, alto y algo encorvado, danza enloquecido ante la estatua; una mujer robusta de unos setenta años, sentada en una piedra, canta con las manos estropeadas y un medallón entre los dedos; y un niño flaco se balancea sin ganas y tiembla de frío… o de miedo.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI12
+    anverso:
+      subtitulo: Agnes Dagget, Molly Pike o Madame Isolde
+    reverso:
+      texto: |
+        Una noche de tormenta, hace dieciséis años, en la casa humilde de los Pike, en Blackmoor Cross. 
+        **Agnes Dagget**, la cocinera, entra a escondidas con un bebé en brazos, y lo intercambia con el bebé que hay en la cuna. 
+        Se lleva a la recién nacida que dormía antes en ella. 
+        Nadie se despierta.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI13
+    anverso:
+      subtitulo: Molly Pike
+    reverso:
+      texto: |
+        **Molly Pike** sube a oscuras la escalera de la **torre sur** con una paloma que aletea entre sus manos. 
+        Se arrodilla en el centro de un círculo de huesecillos y le corta el cuello con un cuchillo pequeño de pelar. Mientras la sangre gotea sobre las losas, susurra: 
+        *“Tómala. Dame el don.*
+        *Hazme bruja”.*
+        Después arroja el cuerpo al osario de debajo de la escalera, sin mirar dentro.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI14
+    anverso:
+      subtitulo: Futuro (II)
+    reverso:
+      texto: |
+        La niebla sube de la ensenada. Decenas de figuras chorreantes, de ojos que no parpadean, trepan por las rocas y entran en un castillo por la **cripta**, las ventanas y las chimeneas. 
+        Los gritos se apagan uno a uno. Nadie se salva: ni siquiera las figuras con túnicas verdes que salen a recibirlas cantando.
+        La visión es borrosa y confusa.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI15
+    anverso:
+      subtitulo: Futuro (III)
+    reverso:
+      texto: |
+        En la boca de una gruta, un signo extraño grabado en la roca brilla con una luz roja; al otro lado, unas figuras chorreantes se detienen y retroceden. 
+        Mientras tanto, ráfagas de fusiles automáticos y explosiones de granadas recorren los pasillos de un castillo. Soldados con la cara tiznada y uniforme oscuro entran habitación por habitación y no dejan a nadie con vida. Desde un cuarto resguardado, una mujer con toca y un hombre de pelo canoso dan órdenes en alemán.
+        La visión es borrosa y confusa.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI16
+    anverso:
+      subtitulo: Futuro (IV)
+    reverso:
+      texto: |
+        Las puertas de una sala llena de armaduras se abren con estrépito. 
+        Salen en formación cotas de malla, petos de justa y corazas de coracero, caballeros y soldados de todas las épocas, sin nadie dentro. 
+        Bajan del castillo en filas ordenadas, con las espadas en alto, hacia unos soldados agazapados en la oscuridad.
+        La visión es borrosa y confusa.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI17
+    anverso:
+      subtitulo: Sam Hollis
+    reverso:
+      texto: |
+        Anoche, en la **torre sur**. **Sam Hollis** se escapa con una vela y se asoma al hueco medio tapiado de debajo de la escalera.
+        Entre huesos de ratas y palomas asoma un esqueleto con jirones de librea. La vela se apaga de golpe.
+        Del osario sale un aliento helado que le roza la cara y se le mete por la boca.
+        **Sam** se queda muy quieto y, con una voz ronca de hombre que no es la suya, susurra: *“Henrietta…”*.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI18
+    anverso:
+      subtitulo: Kitty Hollis
+    reverso:
+      texto: |
+        En la **cocina** vacía. **Kitty Hollis**, de puntillas sobre un taburete, no llega al tarro de galletas de la balda más alta.
+        Lo mira fijamente y frunce el ceño. El tarro se desliza solo hasta el borde, baja flotando y se le posa en las manos.
+        **Kitty** mira a su alrededor, se mete dos galletas en el bolsillo y el tarro vuelve solo a su sitio.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI19
+    anverso:
+      subtitulo: Hester Wilde
+    reverso:
+      texto: |
+        En la **sala de armaduras**, a la luz de una vela, **Hester Wilde** recita unas palabras con los brazos extendidos.
+        Una armadura vacía levanta la cabeza, da tres pasos torpes y desenvaina la espada. **Hester** sonríe, encantada.
+        Entonces la armadura se desploma con un estruendo metálico que retumba en todo el castillo, y **Hester** sale corriendo, muerta de miedo.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI20
+    anverso:
+      subtitulo: Freddie Hollis
+    reverso:
+      texto: |
+        Al final de la cena, **Freddie Hollis** se cuela en la **cocina** vacía, mete un dedo en la olla del chocolate y lo prueba.
+        Pone cara de asco: sabe como si le hubieran echado algo raro al chocolate.
+        Sin pensarlo, vacía la olla por la ventana y se mancha la manga del jersey. Se lo quita a toda prisa y se va con él hecho una bola bajo el brazo.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI21
+    anverso:
+      subtitulo: Richard Hawke
+    reverso:
+      texto: |
+        De noche, junto al río. **Richard Hawke** detiene la motocicleta al otro lado del puente de madera, saca la lata de gasolina del portabultos de la moto y rocía las tablas de punta a punta.
+        Enciende una cerilla, la deja caer y se queda mirando las llamas con el casco bajo el brazo.
+        Luego arranca la moto hacia el castillo sin volver la vista.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI22
+    anverso:
+      subtitulo: Alfie
+    reverso:
+      texto: |
+        En el **desván** del castillo, a la luz de una vela, **Alfie** dibuja con tizas de colores, sobre el suelo de madera, un paisaje de colores imposibles: animales que hablan, un cielo naranja y, en el centro, **Mabel Thistlewood** tendiéndole la mano.
+        **Alfie** mira el dibujo y susurra: “Te echo de menos, Mabel, ¡maldita seas!”.
+        De la funda de su almohada asoma el brillo de unas cucharillas de plata del castillo.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI23
+    anverso:
+      subtitulo: Mabel Thistlewood
+    reverso:
+      texto: |
+        Hace unos años, en un mundo onírico de cielo naranja y animales que hablan. **Alfie** ríe a carcajadas con una cebra que le cuenta chistes, y de pronto rompe a llorar sin saber por qué; le tiemblan las manos.
+        **Mabel Thistlewood** lo saca de allí y lo deja en una acera gris de Londres. **Alfie** le suplica: “Llévame otra vez, Mabel”.
+        Ella cierra el paraguas y, muy seria, se jura no volver a llevar jamás a ningún mortal a los mundos oníricos.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  - lugar: visiones  # VI24
+    anverso:
+      subtitulo: Madame Isolde
+    reverso:
+      texto: |
+        Hace años, en una casa lujosa, grande y fría, una niña vuelca su taza y estudia los posos del té muy seria.
+        Sus padres la miran como a una extraña. Tampoco hay parecido físico. La madre le grita: 
+        *“¡IRIS ASHWORTH! ¿¡QUÉ HACES?! NO TE PARECES EN NADA A TU PADRE. NI A MÍ. ERES TERCA, RARITA Y DESOBEDIENTE ¡CUESTA CREER QUE SEAS HIJA MÍA!”*
+        Años después, ya una muchacha, mete cuatro cosas en una maleta y huye de noche por la ventana, sin mirar atrás.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- torre_sur (condicional) ----------------
+  - lugar: torre_sur  # TS5 (solo si no se juega a Sam)
+    reverso:
+      titulo: "Te ha poseído un espíritu maligno"
+      texto: |
+        Bajo la escalera, al rebuscar entre los huesos del viejo osario, notas que una presencia helada se te mete en el cuerpo y te posee. Una voz te habla desde dentro: es **Will**, que dice que fue amante de **Lady Henrietta** hace muchos años y que murió asesinado en este castillo. Quiere venganza.
+        **Tienes un nuevo objetivo:** descubrir quién asesinó a **Will** y vengarte: que muera, si sigue vivo (3 puntos).
+      pie: "**Retira esta carta del juego**"
+
+  - lugar: torre_sur  # TS6
+    reverso:
+      titulo: "Uniforme empapado"
+      texto: |
+        Metido a toda prisa en un hueco del muro: un uniforme de marinero de la Kriegsmarine, empapado y lleno de arena. Quien lo llevaba sigue en algún lugar del castillo.
+
+  # ---------------- desvan ----------------
+  - lugar: desvan  # DS1
+    reverso:
+      titulo: "Medalla\nCruz de Hierro"
+      subtitulo: Objeto personal de E. K.
+      texto: |
+        Bajo el catre de **Alfie**, envuelta en un pañuelo, una Cruz de Hierro: la medalla que el ejército alemán concede a sus soldados más valientes.
+        En el reverso lleva grabadas las iniciales *“E. K.”* y las palabras *“Der Schwarzen Sonne”*. Si sabes alemán, entiendes: *“Del Sol Negro”*.
+
+  - lugar: desvan  # DS3
+    reverso:
+      titulo: "Cucharillas de plata\ndel castillo"
+      subtitulo: Objeto de gran valor · Objeto de plata
+      texto: |
+        Escondidas dentro de la almohada del catre de **Alfie**: un buen puñado de cucharillas de plata con el escudo de los Thornwyck.
+
+  - lugar: desvan  # DS4
+    reverso:
+      titulo: "Dibujos oníricos\nen el suelo"
+      texto: |
+        Sobre el suelo de madera del **desván**, dibujos de tiza de colores imposibles: un palacio lujoso con cúpulas de oro; una mesa de banquete repleta de asados y pasteles; animales vestidos de etiqueta que sirven el té y te ofrecen puros, y la cámara acorazada de un banco, rebosante de lingotes, con el águila del Deutsche Bank sobre la puerta.
+      pie: "**Devuelve esta carta a su lugar**"
+
+  # ---------------- cartas iniciales (Hawke) ----------------
+  - lugar: habitacion_del_capitan  # RV
+    inicial: true
+    reverso:
+      titulo: "Revólver"
+      subtitulo: Objeto personal de Richard Hawke
+      texto: |
+        El revólver Webley de reglamento del **capitán Hawke**, cargado.
+        Si conservas esta carta puedes, en el desenlace, apresar a punta de pistola a un personaje o matarlo de un disparo: te quedas con todas sus cartas y ese personaje no ejecuta su acción final. Todos sabrán lo que has hecho y a quién.
+      pie: "Este objeto solo surte efecto en el desenlace"
+
+  - lugar: habitacion_del_profesor  # LU
+    inicial: true
+    reverso:
+      titulo: "Lupa Carl Zeiss"
+      subtitulo: Objeto de gran valor · Objeto de oro · Objeto personal de E. K.
+      texto: |
+        Si este objeto está en tu poder justo antes de comenzar una fase de investigación, recibes dos tokens adicionales. Si hablas alemán, reconoces que este tipo de lupas no se fabrica en Inglaterra.
+        El mango es de oro y lleva grabadas las iniciales *“E. K.”* en la base.
+
+  # ---------------- sala_de_estar (Edmund) ----------------
+  - lugar: sala_de_estar  # SE5
+    reverso:
+      titulo: "Bonos al portador"
+      subtitulo: Objeto de gran valor
+      texto: |
+        Bajo el tocadiscos, doblados dentro de un sobre, unos bonos al portador de un banco alemán por valor de veinte mil marcos. En Inglaterra, en plena guerra, nadie te los cobraría.
+        Solo cuentan como *Objeto de gran valor* si quien los tiene acaba huyendo a Alemania.
+
+  # ---------------- viejo_blackmoor ----------------
+  - lugar: viejo_blackmoor  # VB7
+    reverso:
+      titulo: "Cofre de los Marsh"
+      subtitulo: Objeto de gran valor · Objeto de oro
+      texto: |
+        Una casa de piedra sin tejado. Sobre el dintel, todavía legible: “Marsh, 1688”. En un rincón, medio enterrado en el fango, un cofre podrido lleno de doblones de oro y de joyas de un oro pálido y extraño, labradas con peces, conchas y ojos que no parpadean.

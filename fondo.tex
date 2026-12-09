@@ -1,0 +1,7 @@
+% Fondo en degradado de cada página. Se pasa a pandoc con -H (los header-includes
+% del encabezado del .md no sirven: -H los sustituye).
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\AddToShipoutPictureBG{\includegraphics[width=\paperwidth,height=\paperheight]{imagenes/fondos/degradado.png}}
+% El español de babel come el espacio de «~» (pandoc pone Mr.~Hobbs): se restaura.
+\AtBeginDocument{\addto\extrasspanish{\def~{\nobreakspace{}}}\def~{\nobreakspace{}}}

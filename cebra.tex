@@ -1,0 +1,8 @@
+\usepackage[table]{xcolor}
+\rowcolors{2}{gray!10}{white}
+\let\oldtoprule\toprule
+\renewcommand{\toprule}{\oldtoprule\rowcolor{gray!25}}
+\usepackage{mdframed}
+\renewenvironment{quote}{\begin{mdframed}[topline=false,bottomline=false,rightline=false,linecolor=gray!60,linewidth=3pt,backgroundcolor=gray!5,innerleftmargin=10pt]}{\end{mdframed}}
+% El español de babel come el espacio de «~» (pandoc pone Mr.~Hobbs): se restaura.
+\AtBeginDocument{\addto\extrasspanish{\def~{\nobreakspace{}}}\def~{\nobreakspace{}}}
